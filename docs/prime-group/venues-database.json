@@ -1,0 +1,985 @@
+{
+  "_meta": {
+    "generated": "2026-11-26",
+    "source": "Live extraction from each venue's own website, via Marketingverse's agency session",
+    "purpose": "Factual reference database for a customer-facing agent. Built from website content only — nothing invented or inferred.",
+    "currency_note": "Every site displays prices with a bare \"$\" sign with no currency code. Only Uncle Liu's explicitly states 'All prices are in KYD.' Treat all other venues' prices as unconfirmed currency until Prime Group confirms — do not assume USD or CI$.",
+    "known_gaps": "None remaining — San Si Wu's menu was re-fetched with a headless browser (its menu page loads items via JavaScript, which a plain fetch missed the first time) and is now complete.",
+    "cross_venue_notes": [
+      "All sites are built/maintained by the same outside web agency, Toc Toc Marketing (toctoc.ky) — not Marketingverse.",
+      "Several venues share staff email addresses: sheena@primegroup.ky appears on Carnivore (contact), Coconut Room, and Uncle Liu's. reservations@primegroup.ky appears on Carnivore (catering form) and Prime Kitchen. bhey@primegroup.ky appears on Yallah. Do not assume these are interchangeable without confirming with Prime Group.",
+      "Each site's own content contains internal contradictions (see each venue's data_quality.discrepancies). These are website authoring issues on Prime Group's side, not extraction errors, and should ideally be fixed at the source."
+    ]
+  },
+  "venues": [
+    {
+      "id": "yallah",
+      "name": "Yallah",
+      "website": "https://yallah.ky",
+      "concept": "Mediterranean fast-casual — build-your-own bowls and stuffed pitas",
+      "location": {
+        "address": "Corner of Market Street & Nexus Way, Camana Bay, Grand Cayman, Cayman Islands",
+        "parking": "Not stated on site"
+      },
+      "contact": {
+        "phone": "+1 (345) 623-7482 (623-PITA)",
+        "email": "bhey@primegroup.ky",
+        "instagram": "https://www.instagram.com/yallah.ky"
+      },
+      "hours": "Monday–Saturday 11am–8pm. Closed Sundays.",
+      "ordering": {
+        "mode": "Online orders only — pickup at Camana Bay. No phone orders accepted.",
+        "order_link": "https://prime.revelup.online/store/2",
+        "delivery": "Not offered — pickup only",
+        "note": "Every order includes a free fountain drink."
+      },
+      "reservations": "Not applicable — counter-service/pickup model",
+      "dietary_allergen_info": "Not stated on site",
+      "kids_menu": "Not stated on site",
+      "dress_code": "Not stated on site",
+      "catering_private_events": "Not stated on site",
+      "awards_marketing_claims": ["\"Best of Cayman Islands 2026 — Gold, Best Mediterranean\" (self-published badge, not independently verified)"],
+      "menu": [
+        {
+          "category": "Build Your Own (Bowl or Stuffed Pita)",
+          "note": "Starting at $14.99, includes a fountain drink. Choose base, protein, toppings, sauce.",
+          "items": [
+            {"name": "Base: Bowl (Yellow Rice / Grains / Mixed Greens / Hummus / Fries)", "price": null},
+            {"name": "Base: Stuffed Pita (baked in house)", "price": null},
+            {"name": "Protein: Chicken Shawarma", "price": null},
+            {"name": "Protein: Honey Harissa Chicken", "price": null},
+            {"name": "Protein: Kofta Meatballs (spiced tomato sauce)", "price": null},
+            {"name": "Protein: Housemade Falafel", "price": null},
+            {"name": "Double Protein", "price": 3.99},
+            {"name": "Toppings: Cucumber / Tomato / Sumac Onions / Olives / Cabbage Slaw / Pickled Cucumber / Pickled Turnip / Pita Crunch", "price": null},
+            {"name": "Topping: Feta Crumble", "price": 1.49},
+            {"name": "Topping: Avocado", "price": 1.99},
+            {"name": "Sauces: Toum, Tahini, Hummus, Baba Ghanoush, Tzatziki, Harissa (spicy), Green Skhug (spicy), Lemon Sumac Dressing, Pomegranate Molasses", "price": null}
+          ]
+        },
+        {
+          "category": "Sides",
+          "items": [
+            {"name": "Fries", "description": "Crispy seasoned fries, served with toum", "price": 3.99},
+            {"name": "Lentil Soup", "description": "Turkish lentil soup, served with lemon", "price": 3.99},
+            {"name": "Pita Chips", "description": "Sumac seasoned pita chips, served with hummus", "price": 3.99},
+            {"name": "Spanakopita", "description": "Phyllo pastry, feta, spinach, served with tzatziki", "price": 5.99},
+            {"name": "Spreads & Sauces", "description": "Choice of spread or sauce", "price": 4.99},
+            {"name": "Pita", "description": "Baked in house", "price": 1.99, "unit": "each"}
+          ]
+        },
+        {
+          "category": "Treats",
+          "items": [
+            {"name": "Dubai Chocolate Mousse", "description": "Chocolate mousse, pistachio kataifi crunch", "price": 7.99}
+          ]
+        },
+        {
+          "category": "Drinks",
+          "items": [
+            {"name": "Fountain Drink", "price": 2.99},
+            {"name": "Housemade Mint Lemonade", "price": 4.99},
+            {"name": "Housemade Pomegranate Iced Tea", "price": 4.99},
+            {"name": "Bottled Water", "price": 2.49}
+          ]
+        }
+      ],
+      "faq": [
+        {"q": "What are Yallah's opening hours?", "a": "Open Monday to Saturday, 11am to 8pm. Closed on Sundays."},
+        {"q": "Can I order from Yallah by phone?", "a": "No. Orders are placed online only through the Order Now button; pickup is at the Camana Bay location."},
+        {"q": "Where is Yallah located?", "a": "Corner of Market Street & Nexus Way, Camana Bay, Grand Cayman."},
+        {"q": "How can I contact Yallah?", "a": "Call +1 (345) 623-7482 or email bhey@primegroup.ky."}
+      ],
+      "data_quality": {
+        "not_found": ["reservation policy", "delivery", "dietary/allergen info", "kids menu", "dress code", "parking", "private events/catering"],
+        "sources_read": ["https://yallah.ky/menu/", "https://yallah.ky/", "https://yallah.ky/contact/"],
+        "failed_pages": []
+      }
+    },
+    {
+      "id": "lucky-rabbit",
+      "name": "Lucky Rabbit",
+      "website": "https://luckyrabbit.ky",
+      "concept": "Japanese izakaya — ramen, sushi, yakitori; known locally for tabletop karaoke (karaoke not documented on site)",
+      "location": {
+        "address": "Not stated on site — address not found on any page",
+        "parking": "Not stated on site"
+      },
+      "contact": {
+        "phone": "+1 (345) 526-6637",
+        "email": "Not found (contact form only)",
+        "facebook": "https://www.facebook.com/people/Lucky-Rabbit-Izakaya/61558392292284/",
+        "instagram": "https://www.instagram.com/luckyrabbit.ky/"
+      },
+      "hours": "Monday–Thursday 5pm–11pm | Friday–Saturday 11:30am–12am | Sunday 11:30am–10pm",
+      "ordering": {
+        "mode": "Online order for pickup, and site says \"Now Delivered to Your Door\"",
+        "order_link": "prime.revelup.online (Lucky Rabbit store); also listed on bento.ky",
+        "menu_pdf": "LR-Menu-Jan-15th-2026.pdf (linked on site, not fetched)"
+      },
+      "reservations": "Not stated on site",
+      "dietary_allergen_info": "Only Vegan / vegetable / spicy icons on menu items; no formal policy",
+      "promotions": ["\"Sapporo Sunday\" — \"ALL YOU CAN DRINK Sapporo for CI$20 per hour\" (days/times not specified on page)"],
+      "karaoke": "Known locally (per press coverage) for QR-code tabletop karaoke, but NOT documented anywhere on the official site — confirm with venue before including in a customer-facing agent",
+      "menu": [
+        {
+          "category": "Bar Bites",
+          "items": [
+            {"name": "Gyoza (5pc)", "description": "Pork, chicken, or vegetable dumplings, steamed or fried, with dumpling sauce", "price": 10},
+            {"name": "Siu Mai", "description": "Steamed shrimp and chicken dumplings, tobiko, dumpling sauce", "price": 12},
+            {"name": "Har Gow", "description": "Steamed crystal shrimp dumplings, dumpling sauce", "price": 12},
+            {"name": "Dim Sum Combo", "description": "One each: fried chicken dumpling, har gow, siu mai, steamed vegetable dumpling, dumpling sauce", "price": 11},
+            {"name": "Sushi Tots", "description": "Fried sushi rice, tuna, avocado, mayo, sesame, scallion", "price": 12},
+            {"name": "Shrimp 'Kumo'", "description": "Shrimp and crispy wonton, sweet chili, onion aioli", "price": 10},
+            {"name": "Tuna Wonton Tacos", "description": "Tuna, avocado, jalapeno, spicy mayo, crispy wonton shells, scallion, chili threads", "price": 12},
+            {"name": "Shrimp Tempura (4pc)", "description": "With ponzu", "price": 12},
+            {"name": "Tempura Pickled Onion Rings", "description": "Vegan; togarashi mayo", "price": 8, "tags": ["vegan"]},
+            {"name": "Edamame", "description": "Vegan; salted, charred lemon, or chili (chili = spicy)", "price": 8, "tags": ["vegan"]},
+            {"name": "Cucumber Salad", "description": "Vegan; soy sesame dressing, sesame seed", "price": 8, "tags": ["vegan"]},
+            {"name": "Yakitori Skewers", "description": "Beef, salmon, or chicken, tare glaze, scallion", "price": 10},
+            {"name": "Karaage Chicken", "description": "Japanese fried chicken, original/spicy/teriyaki, spicy mayo, lemon", "price": 11},
+            {"name": "Spring Roll", "description": "Chicken or vegetable, sweet chili, onion aioli", "price": 10},
+            {"name": "Miso Soup", "description": "Dashi, miso, tofu, seaweed, scallion", "price": 6},
+            {"name": "Curry Fries", "description": "Japanese curry, mayo, scallion", "price": 12}
+          ]
+        },
+        {
+          "category": "Rice Bowls",
+          "items": [
+            {"name": "Sweet Simmered Beef", "description": "Spicy; sirloin, sweet beef sauce, pickled onion, bok choy, onsen egg, scallion", "price": 20, "tags": ["spicy"]},
+            {"name": "Teriyaki Salmon", "description": "Salmon fillet, teriyaki sauce, bok choy, sesame, scallion", "price": 18},
+            {"name": "Teriyaki Chicken", "description": "Marinated chicken, teriyaki sauce, bok choy, sesame, scallion", "price": 16},
+            {"name": "Karaage Chicken Bowl", "description": "Fried chicken (original/spicy/teriyaki), ramen egg, cabbage, pickled ginger, mayo, soy glaze, scallion", "price": 17},
+            {"name": "Chicken Nan Ban", "description": "Fried chicken, sweet soy glaze, tartar sauce, cabbage, carrot, scallion", "price": 17},
+            {"name": "Tonkatsu Pork Omelette", "description": "Fried pork chop, dashi omelette, pickled onion, cabbage, carrot, scallion", "price": 17},
+            {"name": "Vegan Bowl", "description": "Teriyaki tofu, shiitake, avocado, cucumber, carrot, bok choy, scallion, sesame", "price": 16, "tags": ["vegan"]}
+          ]
+        },
+        {
+          "category": "Ramen",
+          "note": "Fresh house-made noodles",
+          "items": [
+            {"name": "Pork Tonkotsu Ramen", "description": "Pork cha shu, bone broth, soy seasoning, ramen egg, shiitake, pickled ginger, scallion", "price": 18},
+            {"name": "Chicken Miso Ramen", "description": "Chicken cha shu, miso chicken broth, ramen egg, chicken crackling, bok choy, charred corn, scallion", "price": 18},
+            {"name": "Mazemen", "description": "Spicy, dry-style; seasoned vegetable protein, onsen egg, nori, shiitake, bamboo, charred corn, scallion", "price": 18, "tags": ["spicy", "vegetable"]},
+            {"name": "Beef Ramen", "description": "Braised beef, beef stock, fried garlic, ramen egg, bok choy, scallion", "price": 20},
+            {"name": "Tan Tan Ramen", "description": "Spicy; ground pork, bone broth, chili oil, sesame peanut paste, bok choy, sesame, scallion; soup or dry style", "price": 16, "tags": ["spicy"]},
+            {"name": "Vegetable Ramen", "description": "Vegan broth, shiitake, carrot, radish, bok choy, vegetable dumplings, scallion", "price": 16, "tags": ["vegan"]}
+          ]
+        },
+        {
+          "category": "Sushi Rolls",
+          "items": [
+            {"name": "Dynamite Roll", "description": "Tempura shrimp, avocado, cucumber, sesame, spicy mayo, soy glaze", "price": 12},
+            {"name": "Yokono", "description": "Spicy tuna, mango, cucumber, mayo, sriracha, tuna sashimi topper", "price": 13},
+            {"name": "Yuzu Fosho", "description": "Salmon, avocado, cucumber, salmon and torched yuzu topper", "price": 13},
+            {"name": "Rainbow Roll", "description": "Crab stick, avocado, cucumber, salmon/tuna/avocado topper", "price": 14},
+            {"name": "Green Dream", "description": "Vegan; mango, cucumber, carrot, soy glaze, avocado topper", "price": 12, "tags": ["vegan"]},
+            {"name": "Karaage Chicken Roll", "description": "Fried chicken, cucumber, scallion, spicy mayo, soy glaze, sesame", "price": 12},
+            {"name": "Lucky Roll", "description": "Tempura-fried, tempura shrimp, crab stick, avocado, spicy mayo", "price": 14},
+            {"name": "Electric Roll", "description": "BBQ eel, avocado, cucumber, jalapeno, scallion, mayo, soy glaze", "price": 12},
+            {"name": "Prime Roll", "description": "Crispy fried, crab stick, mango, avocado, dynamite shrimp topper", "price": 14},
+            {"name": "Philadelphia Roll", "description": "Salmon, cucumber, cream cheese, salmon/avocado/crispy wonton topper", "price": 13},
+            {"name": "California Roll", "description": "Crab stick, avocado, cucumber, sesame", "price": 11}
+          ]
+        },
+        {
+          "category": "Classic Rolls",
+          "items": [
+            {"name": "Tuna Roll", "price": 10},
+            {"name": "Spicy Tuna", "description": "Tuna, spicy mayo", "price": 11, "tags": ["spicy"]},
+            {"name": "Salmon Roll", "price": 9},
+            {"name": "Avocado Roll", "price": 7, "tags": ["vegan"]},
+            {"name": "Cucumber Roll", "price": 5, "tags": ["vegan"]}
+          ]
+        },
+        {
+          "category": "Nigiri",
+          "items": [
+            {"name": "Shrimp", "price": 8},
+            {"name": "Tuna", "price": 9},
+            {"name": "Salmon", "price": 8},
+            {"name": "BBQ Eel", "price": 8},
+            {"name": "Nigiri Combo (4pc)", "price": 15}
+          ]
+        },
+        {
+          "category": "Sashimi",
+          "items": [
+            {"name": "Tuna", "price": 18},
+            {"name": "Salmon", "price": 15},
+            {"name": "Combo", "price": 16}
+          ]
+        },
+        {
+          "category": "Add Ons",
+          "items": [
+            {"name": "3pc shrimp wonton", "price": 6},
+            {"name": "3pc dumpling", "price": 6},
+            {"name": "Rice", "price": 4},
+            {"name": "Noodles", "price": 5},
+            {"name": "Sauce", "price": 1.5},
+            {"name": "Pork cha shu", "price": 6},
+            {"name": "Chicken cha shu", "price": 6},
+            {"name": "Tan tan pork", "price": 6},
+            {"name": "Braised beef", "price": 8},
+            {"name": "Salmon fillet", "price": 10},
+            {"name": "Seasoned vegetable protein", "price": 6},
+            {"name": "Broth", "price": 4},
+            {"name": "Curry sauce", "price": 5},
+            {"name": "Ramen egg", "price": 3},
+            {"name": "Onsen egg", "price": 3},
+            {"name": "Egg yolk", "price": 3},
+            {"name": "Omelette", "price": 6},
+            {"name": "Bok choy", "price": 4}
+          ]
+        },
+        {
+          "category": "Dessert",
+          "items": [
+            {"name": "Cheesecake", "description": "Miso-caramel or yuzu-passionfruit", "price": 9},
+            {"name": "Deep Fried Ice Cream", "description": "Corn flake crusted vanilla ice cream", "price": 10},
+            {"name": "Chocolate Truffles (2pc)", "description": "Chocolate rice truffles with miso caramel", "price": 6}
+          ]
+        },
+        {
+          "category": "Cocktails",
+          "items": [
+            {"name": "Spicy Sunshine", "description": "Spicy tequila, passionfruit, yuzu", "price": 12},
+            {"name": "Lucky Claw", "description": "Vodka, sake, yuzu", "price": 12},
+            {"name": "Island Ting", "description": "Bobo's vodka, sake, grapefruit soda", "price": 10},
+            {"name": "Ginger Ninja", "description": "Toki whiskey, ginger, yuzu, lime, soda", "price": 12},
+            {"name": "Yakuza Fizz", "description": "Apple soju, plum wine, yuzu, honey, soda", "price": 12},
+            {"name": "Kanpai Cutie", "description": "Strawberry vodka, plum wine, yuzu, soda", "price": 12},
+            {"name": "Yuzu Zen / Yuzu No Hono (spicy)", "description": "Tequila, lime, yuzu, cucumber", "price": 12},
+            {"name": "Katana Cooler", "description": "Gin, honeydew, soda", "price": 12},
+            {"name": "Lucky Cocktail", "description": "Vodka, sake, yuzu, passionfruit", "price": 10}
+          ]
+        },
+        {
+          "category": "Soju",
+          "items": [{"name": "Assorted Flavours", "price": 15}]
+        },
+        {
+          "category": "Beer",
+          "items": [
+            {"name": "Sapporo (Japan)", "price": 6},
+            {"name": "Kirin (Japan)", "price": 7},
+            {"name": "White Tip (Cayman)", "price": 6},
+            {"name": "Island Hopper (Cayman)", "price": 6},
+            {"name": "Caybrew", "price": 6}
+          ]
+        },
+        {
+          "category": "Sake (Glass / Pitcher / Bottle)",
+          "items": [
+            {"name": "Lucky Rabbit House Sake", "price_glass": 8, "price_pitcher": 15, "price_bottle": 32},
+            {"name": "Living Jewel (Junmai)", "price_glass": 12, "price_pitcher": 23, "price_bottle": 49},
+            {"name": "Moonstone Coconut Lemongrass", "price_glass": 13, "price_pitcher": 25, "price_bottle": 55},
+            {"name": "Soto Black (Junmai)", "price_glass": 19, "price_pitcher": 37, "price_bottle": 81},
+            {"name": "Soto White (Junmai Daiginjo)", "price_glass": 28, "price_pitcher": 55, "price_bottle": 119}
+          ]
+        },
+        {
+          "category": "Wine (Glass / Bottle)",
+          "items": [
+            {"name": "Sauvignon Blanc", "price_glass": 11, "price_bottle": 44},
+            {"name": "Pinot Noir", "price_glass": 12, "price_bottle": 48}
+          ]
+        },
+        {
+          "category": "Non-Alcoholic",
+          "items": [
+            {"name": "Ramune Japanese Soda", "price": 5},
+            {"name": "Yuzu Passionfruit Lemonade", "price": 6},
+            {"name": "Yuzu Passionfruit Punch", "price": 6},
+            {"name": "Cucumber Lime Soda", "price": 5},
+            {"name": "Ginger Soda", "price": 5},
+            {"name": "Soft Drink", "price": 3}
+          ]
+        }
+      ],
+      "faq": [],
+      "data_quality": {
+        "not_found": ["address/location", "email", "karaoke policy/pricing", "reservation policy", "formal dietary/allergen policy", "dress code", "parking", "private events", "explicit FAQ pairs"],
+        "discrepancies": ["Karaoke is a well-known part of the Lucky Rabbit concept per local press, but is entirely undocumented on the official site — confirm before including in an agent."],
+        "sources_read": ["https://luckyrabbit.ky/food/", "https://luckyrabbit.ky/", "https://luckyrabbit.ky/drinks/", "https://luckyrabbit.ky/contact/"],
+        "failed_pages": []
+      }
+    },
+    {
+      "id": "coconut-room",
+      "name": "Coconut Room",
+      "website": "https://coconutroom.ky",
+      "concept": "Filipino kitchen with poke, cocktails, and desserts, on Seven Mile Beach",
+      "location": {
+        "address": "868 Caribbean Plaza, Seven Mile Beach, Grand Cayman KY1-1202, Cayman Islands (contact page also says \"George Town\" — see discrepancies)",
+        "parking": "Not stated"
+      },
+      "contact": {
+        "phone": "(345) 516-6637",
+        "email": "sheena@primegroup.ky",
+        "instagram": "https://www.instagram.com/coconutroom.ky"
+      },
+      "hours": "Daily 11:00am–11:00pm, lunch and dinner",
+      "ordering": {
+        "mode": "Dine-in. No delivery/takeout ordering found for Coconut Room itself (sister site San Si Wu offers delivery/pickup, not this venue).",
+        "gratuity": "15% gratuity automatically applied to all dine-in checks"
+      },
+      "reservations": "By phone, email, or (nominally) online — \"Reserve Your Table\" buttons on the site are non-functional placeholders (javascript:void(0)). Walk-ins always welcome.",
+      "dietary_allergen_info": "\"Generous vegetarian and vegan options\" and \"happy to accommodate dietary preferences — just ask your server.\" No formal allergen policy. Vegetarian items marked with a leaf icon on the menu; vegan not separately labeled.",
+      "kids_menu": "Not stated",
+      "dress_code": "Not stated",
+      "catering_private_events": {
+        "areas": "Seven Mile Beach, George Town, West Bay, Camana Bay",
+        "event_types": "Weddings, corporate events, private parties, birthdays, holiday functions, and more",
+        "styles": "Passed canapés, seated multi-course, family-style platters, buffet, on-site bartender service, or custom",
+        "lead_time": "Recommend booking at least two weeks ahead for larger events; shorter notice accommodated where possible",
+        "pricing": "Not stated — quote-based"
+      },
+      "menu": [
+        {
+          "category": "Starters",
+          "items": [
+            {"name": "Dumplings", "description": "Pork or vegetable, boiled, dumpling sauce, optional chili", "price": 11, "tags": ["vegetarian option"]},
+            {"name": "Coconut Shrimp", "description": "Crispy fried, sweet chili sauce", "price": 13},
+            {"name": "Jungle Wings", "description": "Crispy battered chicken wings, honey garlic sauce, fried garlic, sesame, scallion, Thai chilies", "price": 14},
+            {"name": "Smashed Cucumber Salad", "description": "Salted cucumber, chili-soy dressing, garlic, cilantro", "price": 12, "tags": ["vegetarian"]},
+            {"name": "Tuna Poke Nachos", "description": "Marinated tuna, wonton chips, avocado, jalapeño, bang bang sauce, sweet soy, scallion, sesame, crispy shallots", "price_single": 12, "price_sharing": 22},
+            {"name": "Wonton Soup", "description": "Pork and shrimp wontons, chicken broth, scallion", "price": 12},
+            {"name": "Shanghai Lumpia", "description": "Pork spring rolls, sweet & sour sauce, spiced vinegar", "price": 10},
+            {"name": "Vegetable Lumpia", "description": "Vegetable spring rolls, sweet chili sauce", "price": 10, "tags": ["vegetarian"]},
+            {"name": "Dynamite Lumpia", "description": "Cheese and pork stuffed jalapeño spring rolls, sweet chili sauce", "price": 12}
+          ]
+        },
+        {
+          "category": "Sharing",
+          "items": [
+            {"name": "Fried Chicken", "description": "Fried chicken, gravy, pickled vegetable atchara", "price": 19},
+            {"name": "Kare Kare", "description": "Peanut sauce, eggplant, green bean, bok choy, bagoong; choice of pork hock or beef shank", "price_pork_hock": 25, "price_beef_shank": 34},
+            {"name": "Crispy Pork Hock", "description": "Crispy pata, vinegar dip, pickled atchara", "price": 21},
+            {"name": "Pork Adobo", "description": "Braised pork belly, adobo sauce, fried garlic, scallion", "price": 18},
+            {"name": "Chicken Inasal", "description": "Grilled marinated chicken, toyomansi, chicken oil, pickled atchara", "price": 19},
+            {"name": "Tofu & Vegetable Chop Suey", "description": "Tofu, broccoli, bok choy, carrot, cabbage, peppers, green bean, celery, chayote, chop suey sauce", "price": 18, "tags": ["vegetarian"]},
+            {"name": "Sizzling Pork Sisig", "description": "Pork hock, chicken pâté, onion, Thai chili, egg, mayo", "price": 18},
+            {"name": "Sweet & Sour Chicken", "description": "Sweet and sour sauce, peppers, onion, pineapple, scallion; tofu substitution available", "price": 20},
+            {"name": "Poke Bowl", "description": "Marinated tuna, edamame, avocado, cucumber, pickled onion and ginger, scallion, sesame, sweet soy, ponzu, white rice", "price": 20},
+            {"name": "Tofu Bowl", "description": "Sweet chili tofu, avocado, mango salsa, cilantro, pickled onion, cucumber, cabbage, crispy shallots, sweet soy, coconut lime vinaigrette, white rice", "price": 18, "tags": ["vegetarian"]},
+            {"name": "Chopped Salad", "description": "Cabbage, carrot, mandarin orange, herbs, peanuts, sesame, fried wonton strips, honey sesame dressing; protein choice", "price": 18},
+            {"name": "Coconut Shrimp Tacos", "description": "Golden coconut shrimp, mango salsa, cabbage, cilantro, sweet chili sauce, tortilla", "price": 15},
+            {"name": "Sesame Tuna Tacos", "description": "Marinated tuna, avocado, sesame, cabbage, bang bang sauce, sweet soy, tortilla", "price": 15}
+          ]
+        },
+        {
+          "category": "Noodles",
+          "note": "Housemade noodles for most dishes",
+          "items": [
+            {"name": "Chef Rod's Palabok Noodles", "description": "Pork sauce, boiled egg, shrimp, fried garlic, scallion, ground chicharron, smoked fish flakes, lemon", "price": 19},
+            {"name": "Coconut Curry Noodle Soup", "description": "Coconut curry broth, shrimp, chicken, fried shallot, cilantro", "price": 18, "tags": ["spicy"]},
+            {"name": "BBQ Pork Wonton Noodle Soup", "description": "Char siu pork, chicken stock, pork and shrimp wontons, bok choy, scallion", "price": 18},
+            {"name": "Beef Pares Noodle Soup", "description": "Braised beef, beef stock, boiled egg, cabbage, fried garlic, scallion", "price": 19},
+            {"name": "Dan Dan Noodles", "description": "Ground pork, sesame peanut paste, chili oil, peanuts, pickled greens, bok choy, scallion", "price": 16, "tags": ["spicy"]},
+            {"name": "Red Braised Beef Noodles", "description": "Braised beef, pickled chili, bok choy, scallion, cilantro", "price": 19, "tags": ["spicy"]},
+            {"name": "Sesame Chicken Noodles", "description": "Pulled chicken, sesame peanut paste, carrot, cucumber, peanuts, sesame, scallion", "price": 16},
+            {"name": "Chili Tofu Noodles", "description": "Poached tofu, Sichuan sauce, broccoli, carrot, bell pepper, onion, scallion", "price": 17, "tags": ["spicy", "vegetarian"]},
+            {"name": "Pancit Sotanghon", "description": "Cabbage, carrot, celery, green beans, onion, gluten-free stir-fry sauce, bean thread noodles. Add-ons: char siu pork +4, tofu +4, chicken +5, shrimp +5", "price": 16, "tags": ["vegetarian", "gluten-free base"]}
+          ]
+        },
+        {
+          "category": "Sides",
+          "items": [
+            {"name": "White Jasmine Rice", "price": 4},
+            {"name": "Garlic Rice", "price": 6},
+            {"name": "House Fried Rice", "price": 12},
+            {"name": "Stir Fried Vegetables", "price": 12}
+          ]
+        },
+        {
+          "category": "Desserts",
+          "items": [
+            {"name": "Halo Halo", "description": "Coconut jellies, sweet beans, plantain, tapioca pearls, shaved ice, evaporated milk, housemade ube ice cream, leche flan", "price": 12},
+            {"name": "Buko Pandan", "description": "Pandan jelly, young coconut, pandan cream, vanilla ice cream", "price": 10},
+            {"name": "Ube Cheesecake", "description": "Ube cheesecake, graham crust, whipped cream, toasted coconut", "price": 9},
+            {"name": "Ube Ice Cream", "description": "Housemade", "price": 6},
+            {"name": "Vanilla ice cream add-on", "price": 2.5}
+          ]
+        },
+        {
+          "category": "Cocktails",
+          "items": [
+            {"name": "Pinoy Margarita", "description": "Tequila, calamansi, lime, honey, sugared salt rim", "price": 13},
+            {"name": "Coco Colada Punch", "description": "Coconut-infused rum, velvet falernum, pineapple, coconut water, citrus, milk", "price": 13},
+            {"name": "Mango Inferno", "description": "Scotch bonnet rum, mango, lime", "price": 13},
+            {"name": "Calamansi Mojito", "description": "Local white rum, calamansi, mint", "price": 13}
+          ]
+        },
+        {
+          "category": "Mocktails",
+          "items": [
+            {"name": "Jade Garden", "description": "Yuzu, lychee, cucumber, soda", "price": 12},
+            {"name": "Ginger Blossom", "description": "Ginger, calamansi, honey, soda", "price": 12},
+            {"name": "Jasmine Palmer", "description": "Jasmine tea, calamansi, cane sugar", "price": 12}
+          ]
+        },
+        {
+          "category": "Wine (Glass / Bottle)",
+          "items": [
+            {"name": "Prosecco", "price_glass": 13, "price_bottle": 60},
+            {"name": "Riesling", "price_glass": 13, "price_bottle": 60},
+            {"name": "Sauvignon Blanc", "price_glass": 13, "price_bottle": 60},
+            {"name": "Pinot Grigio", "price_glass": 13, "price_bottle": 60},
+            {"name": "Chardonnay", "price_glass": 12, "price_bottle": 55},
+            {"name": "Pinot Noir", "price_glass": 12, "price_bottle": 55},
+            {"name": "Malbec", "price_glass": 13, "price_bottle": 60},
+            {"name": "Bordeaux", "price_glass": 13, "price_bottle": 60}
+          ]
+        },
+        {
+          "category": "Beer & Soju",
+          "items": [
+            {"name": "Sapporo", "price": 7},
+            {"name": "White Tip / Caybrew / Island Hopper", "price": 7},
+            {"name": "Red Horse / San Miguel / San Miguel Light", "price": 8},
+            {"name": "Soju (assorted flavors)", "price": 16}
+          ]
+        },
+        {
+          "category": "Non-Alcoholic",
+          "items": [
+            {"name": "House Iced Matcha", "price": 8},
+            {"name": "Bubble Tea", "price": 6},
+            {"name": "Coconut Water", "price": 6},
+            {"name": "Juice (mango, orange, pineapple, cranberry)", "price": 4},
+            {"name": "Soda (Coke, Diet Coke, Coke Zero, Fanta, Sprite, Ginger Ale, Iced Tea)", "price": 3}
+          ]
+        }
+      ],
+      "faq": [
+        {"q": "Is it a Filipino restaurant in Grand Cayman?", "a": "Yes — a Filipino kitchen on Seven Mile Beach serving lechon, pancit, lumpia, adobo, chicken inasal, plus poke, halo halo and cocktails.", "note": "Site lists lechon in FAQ/catering but no lechon item appears on the actual menu — confirm before using."},
+        {"q": "Where is it located?", "a": "868 Caribbean Plaza, a short walk from the Westin Grand Cayman; open daily 11:00am–11:00pm."},
+        {"q": "Vegetarian or vegan options?", "a": "Yes, a wide range; kitchen can accommodate dietary preferences on request."},
+        {"q": "Cocktails or bar?", "a": "Yes — full cocktail and mocktail menu, plus bubble tea and house iced matcha."},
+        {"q": "Can I make a reservation?", "a": "Call (345) 516-6637 to reserve. Walk-ins always welcome."}
+      ],
+      "data_quality": {
+        "discrepancies": [
+          "Lechon is mentioned in FAQ/catering copy but does not appear on the actual menu — verify before publishing.",
+          "Location described as both 'Seven Mile Beach (near West Bay)' and 'George Town' on different pages — same street address.",
+          "Site claims reservations can be made 'online' but the reservation buttons are non-functional placeholders.",
+          "Marketing claims like '4.9 stars' and 'one of the few Filipino restaurants in Grand Cayman' are self-published, not independently verified."
+        ],
+        "not_found": ["delivery/takeout by Coconut Room itself", "parking", "dress code", "kids menu", "formal allergen policy"],
+        "sources_read": ["https://coconutroom.ky/menu/", "https://coconutroom.ky/", "https://coconutroom.ky/contact/", "https://coconutroom.ky/catering-services-cayman-islands/"],
+        "failed_pages": []
+      }
+    },
+    {
+      "id": "prime-kitchen",
+      "name": "Prime Kitchen",
+      "website": "https://primekitchen.ky",
+      "concept": "Private chef, catering, boat charter catering, cooking classes, and hospitality consulting (not a walk-in restaurant)",
+      "location": {
+        "address": "Caribbean Plaza, 868 West Bay Rd, Grand Cayman KY1-1009, Cayman Islands (office/registered address — chefs travel to the client's location)",
+        "service_area": "Grand Cayman and wider Cayman Islands, including Seven Mile Beach, George Town, West Bay, Camana Bay, Rum Point, Bodden Town, East End, Cayman Kai; boat catering on any vessel size"
+      },
+      "contact": {
+        "phone_cayman": "+1 (345) 922-3216",
+        "phone_us": "+1 (786) 465-0228",
+        "phone_note": "Two other numbers also appear on the Book-a-Chef and Catering pages — +1 (345) 326-2536 — inconsistent with the main listed Cayman number. Verify with the business before using in an agent.",
+        "email": "reservations@primegroup.ky",
+        "instagram": "https://www.instagram.com/primekitchen.ky/",
+        "linkedin": "https://www.linkedin.com/company/prime-group-cayman/"
+      },
+      "hours": "Monday–Sunday 8:00am–10:00pm (contact/office hours — not necessarily chef-visit hours)",
+      "services": [
+        "Private Chef (villa, condo, yacht, home) — bespoke menus, culinary customization, chef plus waitstaff",
+        "Full-Service Catering — passed canapés, seated multi-course, family-style, buffet, bartender services, custom (beach BBQs, live-fire stations, grazing tables); staffed or drop-off option",
+        "Event Catering — weddings, corporate functions, beach barbecues",
+        "Boat Charter Catering — yacht/charter dining, sandwich platters or full chef-on-board",
+        "Cooking Classes — private, group, corporate team-building (e.g. sushi, Argentine grilling)",
+        "Cocktail & Canapés, Wine Pairings (certified sommelier)",
+        "Villa Provisioning — sourcing/stocking kitchens before guest arrival",
+        "Hospitality Consulting — restaurant/hotel solutions, recipe development, staff training, beverage program design"
+      ],
+      "booking_process": {
+        "steps": "1) Submit inquiry (date, group size, service type, dietary needs) 2) Culinary concierge designs menu 3) Chef/team comes to the venue",
+        "response_time": "Within 24 hours",
+        "lead_time": "Contact page recommends 2–4 weeks advance booking; shorter notice possible depending on chef schedules; catering FAQ says 'as early as possible,' especially for weddings/peak season"
+      },
+      "pricing": "Not published — fully quote-based depending on group size, menu, and experience",
+      "minimum_guests": "No stated minimum; catering FAQ describes range from intimate dinners of 10 to events of 300+",
+      "dietary_allergen_info": "Vegan, vegetarian, keto, gluten-free, pescatarian, and general allergy-conscious dining all stated as accommodated — no formal allergen-labeling policy",
+      "sample_menu": [
+        {"category": "Hors d'Oeuvres", "items": ["Tuna Tartare", "Wild Mushroom Arancini", "Wagyu Beef Slider", "Caprese Skewers"]},
+        {"category": "Appetizers", "items": ["Pan-Seared Scallops", "Burrata & Stone Fruit", "Butter-Poached Lobster Tail", "Beet & Goat Cheese Salad"]},
+        {"category": "Main Course", "items": ["Herb-Crusted Rack of Lamb", "Seared Chilean Sea Bass", "Prime Beef Tenderloin", "Hand-Made Lobster Ravioli"]},
+        {"category": "Desserts", "items": ["Deconstructed Cheesecake", "Dark Chocolate Fondant", "Mango Panna Cotta", "Artisanal Cheese Board"]}
+      ],
+      "sample_menu_note": "Illustrative only — all menus are bespoke/tailored to the client. No prices published.",
+      "faq": [
+        {"q": "How much does a private chef cost in the Cayman Islands?", "a": "Pricing depends on group size, menu, and experience; a personalized quote is given after learning about the event."},
+        {"q": "Can you accommodate dietary restrictions?", "a": "Yes — vegan, keto, gluten-free, pescatarian, and allergy-conscious dining."},
+        {"q": "Do you bring everything needed to cook and serve?", "a": "Yes — sourcing, prep, cooking, service and cleanup; the team arrives fully equipped."},
+        {"q": "Is full-service catering available anywhere in Cayman?", "a": "Yes, anywhere on Grand Cayman."},
+        {"q": "Will staff be present during the event?", "a": "Yes, a team member is present throughout food service; a drop-off-only option can be requested."},
+        {"q": "How many guests can you cater for?", "a": "From intimate dinners of ten to large-scale events of three hundred or more."},
+        {"q": "How far in advance should I book?", "a": "2–4 weeks recommended; shorter notice may be possible depending on availability."},
+        {"q": "Where is Prime Kitchen located?", "a": "Caribbean Plaza, Grand Cayman — chefs travel to the client's location."}
+      ],
+      "awards_marketing_claims": ["\"Gold — Best Mobile Chef, Best of Cayman Islands 2026\" and \"Travellers' Choice 2026, Top 10% worldwide, Tripadvisor\" (self-published claims)"],
+      "data_quality": {
+        "discrepancies": ["Phone number inconsistency across pages — main number +1 (345) 922-3216 vs. +1 (345) 326-2536 on Book-a-Chef/Catering pages. Confirm correct number before use."],
+        "not_found": ["prices/packages", "deposit or cancellation policy", "gratuity", "minimum spend"],
+        "sources_read": ["https://primekitchen.ky/", "https://primekitchen.ky/sample-menu/", "https://primekitchen.ky/private-chef/", "https://primekitchen.ky/book-a-chef/", "https://primekitchen.ky/catering-services-cayman-islands/", "https://primekitchen.ky/contact/"],
+        "not_read_due_to_scope": ["/about-us/", "/private-chef-reviews/", "/chef-careers-cayman/", "/event-catering/", "/boat-charter-catering/", "/cooking-classes/"],
+        "failed_pages": []
+      }
+    },
+    {
+      "id": "carnivore-smash",
+      "name": "Carnivore Smash Burger",
+      "website": "https://carnivore.ky",
+      "concept": "Smash burgers, wings, milkshakes — fast-casual, pickup-focused, plus catering",
+      "location": {
+        "address": "Regatta Business Park, West Bay Road, Seven Mile Beach, Grand Cayman",
+        "parking": "Ample free parking on site",
+        "gps": "19.3361° N, 81.3806° W"
+      },
+      "contact": {
+        "phone": "52-SMASH / (527-6274); tel link shows +1 (345) 527-6274",
+        "email_contact_page": "sheena@primegroup.ky",
+        "email_catering_page": "reservations@primegroup.ky",
+        "instagram": "@smash.ky"
+      },
+      "hours": "Monday–Sunday 11am–9pm (7 days, lunch & dinner)",
+      "ordering": {
+        "mode": "Online pickup ordering; no delivery offered",
+        "order_link": "https://prime.revelup.online/store/4",
+        "note": "Pay on collection"
+      },
+      "reservations": "Walk-ins always welcome. Contact page recommends reservations (48 hours notice) for groups of 8+; homepage separately states 'No reservations required' — internal contradiction, confirm actual policy.",
+      "dietary_allergen_info": "\"If you have dietary needs, please let us know in advance\" — no formal allergen policy. Veggie patty substitution available free of charge on any burger.",
+      "catering": {
+        "packages": ["Burger Boxes", "Live Smash Station (on-site flat-top griddle)", "Corporate Lunch Packages", "Private Event Catering (custom menus)", "Sports & Game Day", "Custom requests"],
+        "service_area": "Island-wide — Seven Mile Beach, George Town, Camana Bay, West Bay, East End, and beyond",
+        "lead_time": "5–7 business days for corporate orders; 2–3 weeks for larger private events",
+        "vegetarian_catering": "Available — veggie patty substitution at no extra charge",
+        "pricing": "Quote-based, no published pricing or stated minimum order size"
+      },
+      "menu": [
+        {
+          "category": "Burgers",
+          "note": "Add-ons: sub veggie patty free; add cheese or bacon +$1.95; add patty +$4.95",
+          "items": [
+            {"name": "Classic Smash Burger", "description": "Smash patty, American cheese, shaved onion, lettuce, tomato, pickles, smash sauce", "price": 9.95},
+            {"name": "Classic Combo", "description": "Classic Smash Burger + fries + soda", "price": 14.95, "tags": ["combo"]},
+            {"name": "Island Outlaw", "description": "Smash patty, American cheese, shaved onion, grilled jalapeño, BBQ sauce, garlic aioli", "price": 14.95, "tags": ["spicy"]},
+            {"name": "Big Smash Burger", "description": "2x smash patty, American cheese, shaved onion, lettuce, pickles, smash sauce", "price": 14.95},
+            {"name": "Triple Double Burger", "description": "2x smash patty, 2x American cheese, 2x bacon, shaved onion, lettuce, tomato, pickles, garlic aioli", "price": 15.95, "tags": ["fan favorite"]},
+            {"name": "Kids Burger", "description": "Smash patty, ketchup", "price": 8.95}
+          ]
+        },
+        {
+          "category": "Boneless Wings",
+          "items": [
+            {"name": "Boneless Wings + Fries", "description": "Buffalo, BBQ, Sweet Chili, or Naked. Served with fries. Dips: crazy dill ranch, BBQ, creamy honey mustard", "price": 12.95}
+          ]
+        },
+        {
+          "category": "Loaded Fries",
+          "items": [
+            {"name": "Buffalo Chicken Bacon Loaded Fries", "description": "Boneless wings, buffalo sauce, bacon bits, cheese sauce, crazy dill ranch, fries", "price": 13.95}
+          ]
+        },
+        {
+          "category": "Wrap",
+          "items": [
+            {"name": "Crispy Chicken Caesar Wrap", "description": "Boneless wings, lettuce, Caesar dressing, bacon bits, Parmesan, tortilla. Served with fries", "price": 14.95}
+          ]
+        },
+        {
+          "category": "Salad",
+          "items": [
+            {"name": "Crispy Chicken Caesar Salad", "description": "Boneless wings, lettuce, Caesar dressing, bacon bits, Parmesan", "price": 12.95}
+          ]
+        },
+        {
+          "category": "Sides",
+          "items": [
+            {"name": "Fries", "description": "Crispy golden fries", "price": 3.95},
+            {"name": "Side Caesar Salad", "description": "Lettuce, Caesar dressing, bacon bits, Parmesan", "price": 4.95}
+          ]
+        },
+        {
+          "category": "Milkshakes",
+          "items": [
+            {"name": "Vanilla", "price": 7.95},
+            {"name": "Chocolate", "price": 7.95},
+            {"name": "Strawberry", "price": 7.95},
+            {"name": "Oreo", "description": "Vanilla base with crushed Oreo cookies", "price": 7.95}
+          ]
+        }
+      ],
+      "faq": [
+        {"q": "What are Carnivore Smash Burger's opening hours?", "a": "7 days a week, 11am to 9pm, lunch and dinner."},
+        {"q": "Can I order pickup from Carnivore?", "a": "Yes — order online, or call 52-SMASH (527-6274)."},
+        {"q": "Where is Carnivore Smash Burger located?", "a": "Regatta Business Park, West Bay Road, Seven Mile Beach, Grand Cayman, with ample free parking."},
+        {"q": "Do I need a reservation?", "a": "Walk-ins always welcome. Groups of 8+ recommended to reserve, 48 hours notice, via phone or email."},
+        {"q": "Does Carnivore offer catering?", "a": "Yes — request a free catering quote through the catering page."},
+        {"q": "Do you cater corporate events?", "a": "Yes — submit a quote request; response within 24 hours."},
+        {"q": "Can you set up a live smash burger station at our event?", "a": "Yes — the Live Smash Station brings a flat-top griddle to the venue."},
+        {"q": "Do you offer vegetarian catering options?", "a": "Yes — veggie patty substitution at no extra charge; Caesar salad and sides also available."},
+        {"q": "What areas do you cater to?", "a": "Anywhere on Grand Cayman — Seven Mile Beach, George Town, Camana Bay, West Bay, East End, and beyond."}
+      ],
+      "awards_marketing_claims": ["\"Consistently rated the #1 burger restaurant in the Cayman Islands\"", "\"Voted #1 by locals in the Cayman Islands\" — both self-described, no source given"],
+      "data_quality": {
+        "discrepancies": [
+          "Reservations: homepage says 'No reservations required'; contact page recommends reservations for groups of 8+ with 48 hours notice.",
+          "Two different reservation/catering emails: sheena@primegroup.ky (contact page) vs reservations@primegroup.ky (catering page).",
+          "Phone formatting inconsistent: 52-SMASH (527-6274) vs 52-SMASH (345-527-6274) on the catering FAQ; actual tel link is +13455276274.",
+          "Boneless wings named differently between menu page and homepage (same price)."
+        ],
+        "not_found": ["dress code", "formal allergen labeling", "delivery (pickup only)", "butcher/retail meat counter (none found despite the 'Carnivore' name)"],
+        "sources_read": ["https://carnivore.ky/menu/", "https://carnivore.ky/", "https://carnivore.ky/contact/", "https://carnivore.ky/catering-services-cayman-islands/"],
+        "failed_pages": []
+      }
+    },
+    {
+      "id": "uncle-lius",
+      "name": "Uncle Liu's",
+      "website": "https://uncleliu.ky",
+      "concept": "Upscale Chinese/pan-Asian dinner restaurant with cocktail bar, dim sum, and Peking duck, on Seven Mile Beach",
+      "location": {
+        "address": "868 West Bay Road, Caribbean Plaza, Seven Mile Beach, Grand Cayman KY1-1202, Cayman Islands",
+        "parking": "Free on-site parking at Caribbean Plaza",
+        "directions": "~15 min from Owen Roberts International Airport; ~10 min from George Town"
+      },
+      "contact": {
+        "phone": "+1 (345) 525-2548",
+        "email": "sheena@primegroup.ky"
+      },
+      "hours": "Daily 5:00pm–11:00pm (dinner only, including public holidays)",
+      "ordering": {
+        "mode": "Dine-in and curbside takeout (call to order); no delivery (sister site San Si Wu handles delivery/pickup separately)",
+        "currency": "Site explicitly states: \"All prices are in KYD.\"",
+        "service_charge": "15% service charge added to the bill"
+      },
+      "reservations": {
+        "method": "Online via eatapp.co, or by phone",
+        "walk_ins": "Welcome",
+        "groups_8_plus": "Recommended to book by phone rather than online",
+        "cancellation": "24 hours' notice requested",
+        "deposit": "Not stated"
+      },
+      "dietary_allergen_info": "Extensive vegetarian/vegan selection (marked with ● on menu). Allergies/dietary needs can be noted at booking. No formal allergen-labeling policy.",
+      "dress_code": "No dress code beyond beach-casual",
+      "other_facilities": "Dog-friendly patio; full cocktail bar; family-friendly",
+      "catering_private_events": {
+        "styles": "Passed canapés, seated multi-course, family-style, buffet, bartender services, custom menus",
+        "areas": "Seven Mile Beach, George Town, West Bay, Camana Bay",
+        "lead_time": "At least two weeks recommended; shorter timelines can be requested",
+        "pricing": "Not stated — quote-based"
+      },
+      "menu": [
+        {
+          "category": "Dim Sum & Dumplings",
+          "items": [
+            {"name": "Pork & Scallion Dumplings", "description": "Fermented chili butter, soy reduction", "price": 12},
+            {"name": "Jerk Chicken Dumplings", "description": "Charred scallion, aged vinegar", "price": 12},
+            {"name": "Lobster Har Gow", "description": "Tobiko, ginger butter", "price": 18},
+            {"name": "Truffle Wontons", "description": "Chicken & shrimp, caviar, truffle cream", "price": 22},
+            {"name": "Chili Wontons", "description": "Chicken & shrimp, aged vinegar, chili oil", "price": 14},
+            {"name": "Siu Mai", "description": "Pork & shrimp, tobiko", "price": 14},
+            {"name": "Vegetable Dumplings", "description": "Fermented chili butter, soy reduction", "price": 12, "tags": ["vegetarian"]}
+          ]
+        },
+        {
+          "category": "Bao",
+          "items": [
+            {"name": "BBQ Pork Bao", "description": "Escovitch, cilantro", "price": 13},
+            {"name": "BBQ Shiitake Bao", "description": "Escovitch, cilantro", "price": 13, "tags": ["vegetarian"]},
+            {"name": "Roast Duck Bao", "description": "Plum sauce, cucumber, scallion", "price": 15},
+            {"name": "Braised Oxtail Bao", "description": "Cabbage, pickled onion, scallion aioli, lime", "price": 16}
+          ]
+        },
+        {
+          "category": "Small Plates",
+          "items": [
+            {"name": "Salt & Pepper Cracked Conch", "description": "Peppers, onion, scallion aioli, lime", "price": 17},
+            {"name": "Bang Bang Shrimp", "description": "Scotch bonnet aioli, escovitch, crispy vermicelli", "price": 15},
+            {"name": "Coconut Lime Pork Belly", "description": "Cucumber, cilantro, chili, vinaigrette", "price": 16},
+            {"name": "Spicy Tuna Crispy Rice", "description": "Avocado, jalapeño, nori, pickled ginger", "price": 15},
+            {"name": "Tempura Oyster Mushrooms", "description": "Togarashi salt, spiced vinegar", "price": 14, "tags": ["vegetarian"]},
+            {"name": "Bang Bang Mushrooms", "description": "Scotch bonnet aioli, escovitch, crispy vermicelli", "price": 15, "tags": ["vegetarian"]},
+            {"name": "Vegetable Spring Rolls", "description": "Cabbage, carrots, vermicelli, sweet chili", "price": 11, "tags": ["vegetarian"]}
+          ]
+        },
+        {
+          "category": "Wok & Grill",
+          "items": [
+            {"name": "Uncle's Surf & Turf", "description": "Hanger steak, Caribbean lobster, coconut curry", "price": 69},
+            {"name": "Tamarind Miso Black Cod", "description": "Bok choy, ginger, scallion", "price": 41},
+            {"name": "Pimento Beef", "description": "Allspice, fermented chili, charred scallion", "price": 22},
+            {"name": "Mongolian Beef", "description": "Broccoli, peppers, onions, sweet soy", "price": 22},
+            {"name": "Honey Walnut Shrimp", "description": "Broccoli, candied walnuts", "price": 22},
+            {"name": "Honey Firecracker Chicken", "description": "Fermented chili glaze, garlic, sesame", "price": 20},
+            {"name": "Sweet & Sour Chicken", "description": "Pineapple, aged vinegar, ginger", "price": 20}
+          ]
+        },
+        {
+          "category": "Signature — Peking Duck",
+          "items": [
+            {"name": "Whole Roast Duck", "description": "Air-dried at least 48 hours, carved tableside, served with pancakes, cucumber, scallions, duck sauce. Serves 2–4. Available Thursday–Sunday; 48h pre-order required Monday–Wednesday.", "price": 99}
+          ]
+        },
+        {
+          "category": "Noodles",
+          "items": [
+            {"name": "Caribbean Lobster Noodles", "description": "Lobster reduction, curry, coconut, bok choy, lime", "price": 32},
+            {"name": "Hanger Steak Noodles", "description": "Oxtail gravy, scallion, shiitake, crispy onions", "price": 32},
+            {"name": "Coconut Curry Laksa", "description": "Chicken, shrimp, cilantro, lime", "price": 20},
+            {"name": "Dan Dan Noodles", "description": "Ground pork, chili oil, sesame paste", "price": 16},
+            {"name": "Stir-Fried Noodles", "description": "Seasonal vegetables, light soy", "price": 16, "tags": ["vegetarian"]}
+          ],
+          "add_ons": [
+            {"name": "Char siu pork", "price": 4}, {"name": "Tofu", "price": 5}, {"name": "Chicken", "price": 5}, {"name": "Shrimp", "price": 5}, {"name": "Hanger steak", "price": 20}, {"name": "Lobster", "price": 16}
+          ]
+        },
+        {
+          "category": "Rice",
+          "items": [
+            {"name": "Crab Fried Rice", "description": "Egg, truffle oil", "price": 22},
+            {"name": "Duck Fried Rice", "description": "Egg, vegetables, dark soy", "price": 18},
+            {"name": "Sichuan Fried Rice", "description": "Egg, vegetables, char siu pork, fermented chili", "price": 16},
+            {"name": "Liu's House Fried Rice", "description": "Egg, vegetables, soy, sesame", "price": 12},
+            {"name": "Jasmine Rice", "description": "Steamed", "price": 5, "tags": ["vegetarian"]}
+          ]
+        },
+        {
+          "category": "Sides & Salads",
+          "items": [
+            {"name": "Mango Chow", "description": "Cucumber, chili, cilantro, lime, peanut", "price": 13, "tags": ["vegetarian"]},
+            {"name": "Smashed Cucumber Salad", "description": "Chili-soy dressing, garlic, cilantro", "price": 12, "tags": ["vegetarian"]},
+            {"name": "Sichuan Green Beans", "description": "Ground pork, preserved greens (vegetarian version priced at $10 per page)", "price": 12},
+            {"name": "Garlic Broccoli", "description": "Vegan oyster sauce, crispy garlic", "price": 11, "tags": ["vegetarian"]}
+          ]
+        },
+        {
+          "category": "Vegetarian Mains",
+          "items": [
+            {"name": "Sweet & Sour Tofu", "description": "Pineapple, aged vinegar, ginger", "price": 20, "tags": ["vegetarian"]},
+            {"name": "Firecracker Tofu", "description": "Fermented chili glaze, garlic, sesame", "price": 20, "tags": ["vegetarian"]},
+            {"name": "Pimento Broccoli", "description": "Allspice, fermented chili, charred scallion", "price": 20, "tags": ["vegetarian"]},
+            {"name": "Mongolian Broccoli", "description": "Peppers, onions, sweet soy", "price": 20, "tags": ["vegetarian"]}
+          ]
+        },
+        {
+          "category": "Cocktails",
+          "items": [
+            {"name": "Trader's Rum Old Fashioned", "description": "7 Fathoms rum, five spice, bitters, orange", "price": 15},
+            {"name": "Merchant Rum Punch", "description": "Local coconut rum, guava, orange, coconut bitters", "price": 14},
+            {"name": "Pearl River Martini", "description": "Vodka, lychee, elderflower", "price": 14},
+            {"name": "Silk Road Negroni", "description": "Gin, Campari, dry vermouth, jasmine", "price": 14},
+            {"name": "Golden Hour Spritz", "description": "Aperol, mango, prosecco, lime", "price": 14},
+            {"name": "Oolong Highball", "description": "Nikka Days Japanese whisky, roasted oolong tea, grapefruit, soda, lime", "price": 14},
+            {"name": "Scarlet Margarita", "description": "Tequila, Cointreau, sorrel, lime", "price": 13},
+            {"name": "Jade Margarita", "description": "Tequila, Cointreau, pineapple, jalapeño, calamansi", "price": 13},
+            {"name": "Red Lantern Refresher", "description": "Vodka, pomegranate, grapefruit, honey", "price": 13},
+            {"name": "Calamansi Mojito", "description": "Local white rum, calamansi, mint", "price": 13}
+          ]
+        },
+        {
+          "category": "Beer",
+          "items": [
+            {"name": "Sapporo (Japan)", "price": 7}, {"name": "Red Horse (Philippines)", "price": 8}, {"name": "San Miguel (Philippines)", "price": 8},
+            {"name": "San Miguel Light (Philippines)", "price": 8}, {"name": "Caybrew (Cayman)", "price": 7}, {"name": "White Tip (Cayman)", "price": 7},
+            {"name": "Island Hopper (Cayman)", "price": 7}, {"name": "Red Stripe (Jamaica)", "price": 8}, {"name": "Heineken 0.0 (Netherlands)", "price": 7}
+          ]
+        },
+        {
+          "category": "Wine (Glass / Bottle; \"G\"/\"B\" not defined on page)",
+          "items": [
+            {"name": "Taittinger", "price_bottle": 135},
+            {"name": "Prosecco", "price_glass": 13, "price_bottle": 60},
+            {"name": "Riesling", "price_glass": 13, "price_bottle": 60},
+            {"name": "Sauvignon Blanc", "price_glass": 13, "price_bottle": 60},
+            {"name": "Pinot Grigio", "price_glass": 13, "price_bottle": 60},
+            {"name": "Chardonnay", "price_glass": 12, "price_bottle": 55},
+            {"name": "Pinot Noir", "price_glass": 12, "price_bottle": 55},
+            {"name": "Malbec", "price_glass": 13, "price_bottle": 60},
+            {"name": "Bordeaux", "price_glass": 13, "price_bottle": 60}
+          ]
+        },
+        {
+          "category": "Sake & Soju",
+          "items": [
+            {"name": "House Sake (served chilled)", "price_glass": 10, "price_bottle": 40},
+            {"name": "Soju (rotating flavors)", "price_bottle": 16}
+          ]
+        },
+        {
+          "category": "Zero Proof",
+          "items": [
+            {"name": "Jade Garden", "description": "Lychee, yuzu, cucumber, soda", "price": 12},
+            {"name": "Ginger Blossom", "description": "Ginger, calamansi, honey, soda", "price": 12},
+            {"name": "Coconut Coast", "description": "Coconut water, pineapple, cucumber, sesame, salt & sugar rim", "price": 12},
+            {"name": "Jasmine Palmer", "description": "Jasmine tea, calamansi, cane sugar", "price": 12},
+            {"name": "'Yin Hao' Green Tea", "price": 6},
+            {"name": "Jasmine Tea", "price": 6},
+            {"name": "Roasted Oolong Tea", "price": 6},
+            {"name": "Juice (orange, cranberry, mango, pineapple)", "price": 4},
+            {"name": "Ramune Japanese Soda", "price": 6},
+            {"name": "Soda (coke, diet coke, coke zero, sprite, fanta, ginger ale, iced tea)", "price": 3}
+          ]
+        }
+      ],
+      "faq": [
+        {"q": "Is this the best Chinese restaurant in Grand Cayman?", "a": "Site cites a self-reported 4.9/5 rating from 380+ Google reviews.", "note": "unverified marketing claim"},
+        {"q": "Takeout?", "a": "Yes — dine-in and curbside takeout daily 5–11pm, order by phone."},
+        {"q": "Vegan/vegetarian?", "a": "Yes, extensive options."},
+        {"q": "Opening hours?", "a": "Daily 5–11pm; reservations recommended, especially weekends and high season."},
+        {"q": "Whole roast duck?", "a": "Yes, see menu for availability (Thursday–Sunday, 48h pre-order otherwise)."},
+        {"q": "Near Camana Bay, Westin, Ritz-Carlton?", "a": "Steps from the Westin and Ritz-Carlton; minutes from Camana Bay."},
+        {"q": "Family-friendly?", "a": "Yes, per the site."},
+        {"q": "Large groups and celebrations?", "a": "Reserve ahead by phone or online.", "note": "Mildly conflicts with reservations page, which asks groups of 8+ to call rather than book online."}
+      ],
+      "data_quality": {
+        "discrepancies": [
+          "Large-group booking: homepage FAQ says phone or online; reservations page says call ahead for groups of 8+.",
+          "Parking described as both 'ample' (homepage) and explicitly 'free' (reservations/contact pages) — not a real conflict, just inconsistent wording.",
+          "A customer review quoted on the homepage claims '$8 cocktails from 5–7pm' — this is third-party review content, not a restaurant-stated policy; excluded from this database."
+        ],
+        "not_found": ["lunch menu (dinner only)", "dedicated delivery/ordering page", "formal allergen-labeling policy"],
+        "sources_read": ["https://uncleliu.ky/our-dinner-and-beverages-menu/", "https://uncleliu.ky/", "https://uncleliu.ky/contact/", "https://uncleliu.ky/catering-services-cayman-islands/", "https://uncleliu.ky/reservations/"],
+        "failed_pages": []
+      }
+    },
+    {
+      "id": "san-si-wu",
+      "name": "San Si Wu",
+      "website": "https://sansiwu.ky",
+      "concept": "Chinese noodles, fried rice, and street-food-style dishes; delivery/pickup focused, also dine-in at Caribbean Plaza",
+      "location": {
+        "address": "Caribbean Plaza, Seven Mile Beach, George Town, Cayman Islands",
+        "parking": "Not stated"
+      },
+      "contact": {
+        "phone": "+1 (345) 516-6637",
+        "email": "sheena@primegroup.ky"
+      },
+      "hours": "Daily 11:00am–10:00pm (kitchen closes 30 minutes prior to close)",
+      "ordering": {
+        "mode": "Delivery island-wide, or pickup at Caribbean Plaza",
+        "order_links": ["Bento (bento.ky)", "http://prime.revelup.online/store/3"],
+        "tags_from_site": ["Asian Drinks", "Indoor Dining", "Easy Pick-Up", "Original Ingredients", "Vegan & Veggie Options"]
+      },
+      "menu": [
+        {
+          "category": "Snacks",
+          "items": [
+            {"name": "Dumplings", "description": "Steamed dumplings, served with dumpling sauce", "price": 11, "tags": ["popular"]},
+            {"name": "Wonton Soup", "description": "Boiled pork and shrimp wontons, served in chicken broth", "price": 11},
+            {"name": "Sesame Cucumber Salad", "description": "Cucumber, peanut sesame dressing, garlic, chili oil, peanuts, sesame seeds, cilantro", "price": 9, "tags": ["vegan"]},
+            {"name": "Coconut Shrimp", "description": "Crispy coconut breaded shrimp, mango sweet chili sauce", "price": 13},
+            {"name": "Jungle Wings", "description": "Crispy chicken wings, honey garlic sauce, fried garlic, sesame seeds, chili, scallion", "price": 14},
+            {"name": "Shanghai Lumpia", "description": "Golden fried pork spring rolls, sweet and sour sauce & spiced vinegar", "price": 10},
+            {"name": "Spring Rolls", "description": "Crispy spring roll, sweet chili sauce", "price": 10},
+            {"name": "Chopped Salad", "description": "Cabbage, carrot, mandarin orange, scallion, cilantro, peanuts, sesame seeds, fried wonton strips, honey sesame dressing", "price": 16}
+          ]
+        },
+        {
+          "category": "Shared Signatures",
+          "items": [
+            {"name": "Sweet and Sour Chicken", "description": "Sweet and sour sauce, bell pepper, onion, pineapple, scallion", "price": 19, "tags": ["popular"]},
+            {"name": "Mongolian Beef & Broccoli", "description": "Stir-fried sirloin, Mongolian sauce, broccoli, scallion", "price": 22, "tags": ["popular"]},
+            {"name": "Sweet and Sour Tofu", "description": "Sweet and sour sauce, bell pepper, onion, pineapple, scallion", "price": 19, "tags": ["vegetarian"]},
+            {"name": "Sweet and Sour Pork", "description": "Sweet and sour sauce, bell pepper, onion, pineapple, scallion", "price": 19},
+            {"name": "Walnut Shrimp", "description": "Fried shrimp, sweet sauce, candied walnut, broccoli", "price": 22},
+            {"name": "Sichuan Tofu", "description": "Poached tofu, mapo sauce, bell pepper, onion, carrots, broccoli, scallion", "price": 19, "tags": ["vegetarian"]}
+          ]
+        },
+        {
+          "category": "Fried Rice",
+          "items": [
+            {"name": "House Fried Rice", "description": "Egg, carrots, peas, onion, soy, sesame, scallion, rice", "price": 12},
+            {"name": "Sichuan Fried Rice", "description": "Char siu pork, chili bean paste, pickled mustard greens, cabbage, scallion, rice", "price": 16}
+          ]
+        },
+        {
+          "category": "Noodles",
+          "items": [
+            {"name": "Dan Dan Noodles", "description": "Seasoned ground pork, sesame peanut paste, Sichuan peppercorn, pickled mustard greens, scallion", "price": 16, "tags": ["spicy", "popular"]},
+            {"name": "Sesame Chicken Noodles", "description": "Yellow noodles, pulled chicken, sesame peanut paste, carrots, cucumber, peanuts, scallion", "price": 16},
+            {"name": "BBQ Pork Wonton Noodle Soup", "description": "Yellow noodles, char siu pork, pork and shrimp wontons, chicken stock, bok choy, scallion", "price": 18},
+            {"name": "Red Braised Beef Noodles", "description": "Yellow noodles, braised beef, pickled chili, bok choy, scallion, cilantro", "price": 19},
+            {"name": "Coconut Curry Noodle Soup", "description": "Coconut curry broth, poached shrimp, pulled chicken, chili flakes, cilantro", "price": 18},
+            {"name": "Sichuan Tofu Noodles", "description": "Housemade noodles, poached tofu, mapo sauce, bell pepper, broccoli, scallion", "price": 17, "tags": ["vegetarian"]}
+          ]
+        },
+        {
+          "category": "Sides & Extras",
+          "items": [
+            {"name": "Side of Chili Oil", "description": "Infused chili paste", "price": 1},
+            {"name": "Side of Soy & Vinegar Sauce", "description": "Premium house dressing", "price": 1},
+            {"name": "Rice", "description": "Premium jasmine white rice", "price": 4},
+            {"name": "Noodles (extra side)", "description": "Extra side of housemade noodles", "price": 4},
+            {"name": "Add Bok Choy", "description": "Freshly sautéed Chinese cabbage", "price": 3},
+            {"name": "Side Sauce", "description": "Signature dipping sauce", "price": 1}
+          ]
+        },
+        {
+          "category": "Dessert",
+          "items": [
+            {"name": "Coconut Hong Kong French Toast", "description": "Coconut jam stuffed french toast, toasted coconut, sweetened condensed milk", "price": 10},
+            {"name": "Peach and Mango Hand Pie (1pc)", "description": "Golden flaky pastry stuffed with sweetened peach and local mango", "price": 4}
+          ]
+        },
+        {
+          "category": "Drinks",
+          "items": [
+            {"name": "Fanta", "description": "330ml can", "price": 3},
+            {"name": "Iced Tea", "description": "Freshly brewed", "price": 3},
+            {"name": "Soda Water", "description": "330ml can", "price": 3},
+            {"name": "Sprite", "description": "330ml can", "price": 3},
+            {"name": "Coke", "description": "330ml can", "price": 3},
+            {"name": "Diet Coke", "description": "330ml can", "price": 3},
+            {"name": "Ginger Ale", "description": "330ml can", "price": 3}
+          ]
+        },
+        {
+          "category": "Utensils",
+          "items": [
+            {"name": "Chopsticks", "description": "Eco-friendly wooden chopsticks", "price": 0},
+            {"name": "Fork", "description": "Compostable single-use fork", "price": 0},
+            {"name": "Napkins", "description": "Recycled paper napkins", "price": 0}
+          ]
+        }
+      ],
+      "catering": {
+        "service_types": ["Office & Drop-Off Catering", "Passed Canapés", "Seated Multi-Course", "Family-Style", "Buffet", "Bartender Services (incl. Asian beers and soju pairings)", "Custom menus"],
+        "areas": "Anywhere on Grand Cayman — villas, private residences, offices, yachts, event venues",
+        "restaurant_buyout": "Available at Caribbean Plaza — mention in the request",
+        "lead_time": "At least two weeks recommended for larger events; shorter notice accommodated when possible",
+        "dietary": "Vegan, vegetarian, and allergy-conscious menus regularly catered",
+        "pricing": "Not stated — quote-based"
+      },
+      "faq": [
+        {"q": "What are the opening hours?", "a": "Daily, 11:00am–10:00pm."},
+        {"q": "Do you offer delivery and pick-up?", "a": "Yes, across Grand Cayman — order online through the site's Order buttons."},
+        {"q": "Where is San Si Wu located?", "a": "Caribbean Plaza, Seven Mile Beach, George Town."},
+        {"q": "Do you offer catering?", "a": "Yes — request a quote on the catering page, or contact +1 (345) 516-6637 / sheena@primegroup.ky."},
+        {"q": "Is full-service catering available anywhere in Cayman?", "a": "Yes, including villas, private residences, offices, yachts, and event venues."},
+        {"q": "Will staff be present during the event?", "a": "Yes — a team member is present for all food service in full-service catering."},
+        {"q": "I don't need staff — is there a drop-off option?", "a": "Yes, drop-off catering from the regular menu is available; mention it in the quote request."},
+        {"q": "Can I host my event at the restaurant?", "a": "Yes — restaurant buyouts are available at Caribbean Plaza; mention this in the request."},
+        {"q": "Can you accommodate dietary requirements?", "a": "Yes — vegan, vegetarian, and allergy-conscious menus are regularly catered."}
+      ],
+      "data_quality": {
+        "not_found": ["reservation policy (beyond listed contact)", "dress code", "parking", "catering prices", "delivery fees", "formal allergen policy beyond general dietary statements"],
+        "sources_read": ["https://sansiwu.ky/menu/ (re-fetched via headless browser for full item data)", "https://sansiwu.ky/", "https://sansiwu.ky/catering-services-cayman-islands/", "https://sansiwu.ky/contact/"],
+        "failed_pages": [],
+        "note": "Earlier third-party listings (pre-dating this extraction) claimed San Si Wu was 'temporarily closed due to relocation.' The live site at sansiwu.ky is fully functional as of this extraction, so that note appears outdated — but worth a quick confirmation with Prime Group."
+      }
+    }
+  ]
+}
