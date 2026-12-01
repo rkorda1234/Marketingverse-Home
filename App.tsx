@@ -34,7 +34,6 @@ import { N8NWorkflowVisualizer } from './components/N8NWorkflowVisualizer';
 import { AbstractBackground } from './components/AbstractBackground';
 import { TypewriterText } from './components/TypewriterText';
 import { Plan, Project, Service, WorkflowCategory, BlogPost } from './types';
-import { GoogleGenAI } from "@google/genai";
 
 // --- Helper Functions ---
 

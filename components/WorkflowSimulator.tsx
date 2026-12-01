@@ -9,7 +9,6 @@ interface DemoWorkflow {
   name: string;
   description: string;
   placeholder: string;
-  prompt: string;
   icon: React.ReactNode;
   type: 'text' | 'image';
 }
@@ -21,7 +20,6 @@ const DEMO_WORKFLOWS: DemoWorkflow[] = [
     description: 'Automatically qualify and route inbound leads based on intent.',
     placeholder: 'Hi, I’m looking for a social media manager for my luxury watch brand. Budget is around $5k/mo. Can we talk?',
     icon: <CheckCircle2 className="w-5 h-5" />,
-    prompt: "You are an AI Lead Triage agent. Analyze the following lead message. Categorize 'Sentiment', 'Urgency' (1-10), 'Service Needed', and provide a 'Suggested Next Step'. Output as a clean summary.",
     type: 'text'
   },
   {
@@ -30,7 +28,6 @@ const DEMO_WORKFLOWS: DemoWorkflow[] = [
     description: 'Generate high-fidelity brand concepts and social media mood boards instantly.',
     placeholder: 'A futuristic skincare brand aesthetic, minimalist white packaging with holographic accents, luxury spa setting, soft morning light.',
     icon: <ImageIcon className="w-5 h-5" />,
-    prompt: "A high-fidelity professional brand mood board and product concept for: ",
     type: 'image'
   },
   {
@@ -39,7 +36,6 @@ const DEMO_WORKFLOWS: DemoWorkflow[] = [
     description: 'Turn a single idea into a 360° content distribution plan.',
     placeholder: 'Why real estate investors should look at Miami in 2025.',
     icon: <Sparkles className="w-5 h-5" />,
-    prompt: "You are a Content Strategist. Based on this topic, provide: 1. A catchy Blog Title, 2. Three Instagram Reel hooks, and 3. A Twitter/X thread outline. Keep it punchy and viral.",
     type: 'text'
   }
 ];
@@ -69,7 +65,7 @@ export const WorkflowSimulator: React.FC = () => {
       const res = await fetch('/api/simulate', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ prompt: selectedWorkflow.prompt, input }),
+        body: JSON.stringify({ workflowId: selectedWorkflow.id, input }),
       });
 
       const data = await res.json();
@@ -171,6 +167,7 @@ export const WorkflowSimulator: React.FC = () => {
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
                 placeholder={selectedWorkflow.placeholder}
+                maxLength={500}
                 className="w-full h-40 p-5 rounded-2xl border border-neutral-200 focus:outline-none focus:ring-2 focus:ring-black focus:border-transparent bg-white shadow-inner text-sm leading-relaxed resize-none mb-6"
               />
 

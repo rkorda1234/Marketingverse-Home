@@ -3,10 +3,8 @@ import react from '@vitejs/plugin-react';
 
 export default defineConfig({
   plugins: [react()],
-  define: {
-    'process.env.API_KEY': JSON.stringify(process.env.API_KEY || ''),
-    'process.env.GEMINI_API_KEY': JSON.stringify(process.env.GEMINI_API_KEY || '')
-  },
+  // Never use `define` or VITE_ variables for secrets: both are copied into the
+  // public JavaScript bundle. API keys are read only inside api/ functions.
   build: {
     outDir: 'dist',
     emptyOutDir: true,

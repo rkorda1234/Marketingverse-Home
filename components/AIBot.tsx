@@ -215,6 +215,7 @@ export const AIBot: React.FC<AIBotProps> = ({ context, initialMessage }) => {
                 type="text"
                 value={inputValue}
                 onChange={(e) => setInputValue(e.target.value)}
+                maxLength={500}
                 placeholder={context ? "Ask about this article..." : "What marketing goals can I help you scale today?"}
                 className="flex-1 p-4 rounded-2xl border border-neutral-300 focus:outline-none focus:ring-2 focus:ring-black focus:border-transparent bg-white shadow-inner"
               />

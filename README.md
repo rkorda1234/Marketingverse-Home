@@ -15,6 +15,6 @@ View your app in AI Studio: https://ai.studio/apps/aa458f5b-de75-4652-b23a-f5e44
 
 1. Install dependencies:
    `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
+2. Set `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key. It's only read by the `api/` functions. **Never** name it `VITE_…`: Vite would publish it in the browser bundle.
 3. Run the app:
    `npm run dev`

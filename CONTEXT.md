@@ -14,6 +14,21 @@
 
 ---
 
+## Security rules for AI features (read before touching Gemini code)
+
+After the Nov 2026 Gemini billing incident (~$800 of abuse), these rules apply:
+
+- **Never put an API key in a `VITE_` variable or in `vite.config.ts` `define`.** Vite copies both into the public
+  JavaScript. The old `VoiceBot` did exactly this with `VITE_GEMINI_API_KEY`, which is the most likely cause of the incident.
+- Gemini is called **only** from `api/` functions, using the server-only `GEMINI_API_KEY`.
+- Every `api/` endpoint that calls a paid API goes through `api/_guard.ts`: same-site only, per-visitor and
+  per-instance rate limits, a 16 KB body cap, and generic errors.
+- Prompts live on the server (`api/simulate.ts`). The browser sends only a workflow id and the visitor's text.
+- Voice (Gemini Live) stays off until it uses short-lived **ephemeral tokens** from a server endpoint. Never send the key to the browser.
+- AI features are behind `MAINTENANCE_MODE` flags in `AIBot.tsx` and `WorkflowSimulator.tsx` (currently `true`).
+
+---
+
 ## Pages
 
 | File | Route | Description |
