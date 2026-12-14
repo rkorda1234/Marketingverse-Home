@@ -899,7 +899,7 @@ const VideoCard: React.FC<{ id: string; label: string }> = ({ id, label }) => {
 
 // ── Listing Photography Section ───────────────────────────────────────────
 const ListingPhotography: React.FC = () => (
-  <section id="photography" className="py-24 bg-white">
+  <section id="photography" className="py-24 bg-white scroll-mt-20">
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <RevealOnScroll>
         <div className="text-center mb-14">
@@ -1033,7 +1033,7 @@ const ListingPhotography: React.FC = () => (
 
 // ── Headshots Section ─────────────────────────────────────────────────────
 const HeadshotsSection: React.FC = () => (
-  <section id="headshots" className="py-24 bg-neutral-50">
+  <section id="headshots" className="py-24 bg-neutral-50 scroll-mt-20">
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <RevealOnScroll>
         <div className="text-center mb-14">
@@ -1179,6 +1179,31 @@ const CTA: React.FC<{ onBook: () => void }> = ({ onBook }) => (
 // ── App ───────────────────────────────────────────────────────────────────
 const App: React.FC = () => {
   const [bookingOpen, setBookingOpen] = useState(false);
+
+  // Deep links: /avanti-way#photography, #headshots, etc. land on that section.
+  // Re-aligns a few times while images above it load, unless the visitor scrolls first.
+  useEffect(() => {
+    const id = decodeURIComponent(window.location.hash.slice(1));
+    if (!id) return;
+    let userScrolled = false;
+    const stop = () => { userScrolled = true; };
+    const align = () => {
+      if (userScrolled) return;
+      document.getElementById(id)?.scrollIntoView({ behavior: 'auto', block: 'start' });
+    };
+    window.addEventListener('wheel', stop, { passive: true });
+    window.addEventListener('touchmove', stop, { passive: true });
+    window.addEventListener('keydown', stop);
+    const timers = [50, 400, 1200, 2500].map(ms => window.setTimeout(align, ms));
+    window.addEventListener('load', align);
+    return () => {
+      timers.forEach(clearTimeout);
+      window.removeEventListener('load', align);
+      window.removeEventListener('wheel', stop);
+      window.removeEventListener('touchmove', stop);
+      window.removeEventListener('keydown', stop);
+    };
+  }, []);
 
   const handleOrder = () => {
     const w = 600, h = 800;
