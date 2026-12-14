@@ -11,11 +11,19 @@
 //  - the key is read ONLY from GEMINI_API_KEY (never a VITE_ variable, which
 //    Vite would copy into the public JavaScript bundle)
 
-const PRODUCTION_HOSTS = new Set(['the-marketingverse.com', 'www.the-marketingverse.com']);
+// The site is served from home.the-marketingverse.com; the apex and www domains
+// 301-redirect there (Vercel → Settings → Domains). Keep this list in sync.
+const PRODUCTION_HOSTS = new Set([
+  'home.the-marketingverse.com',
+  'the-marketingverse.com',
+  'www.the-marketingverse.com',
+  'marketingverse-home.vercel.app',
+]);
 const LOCAL_HOSTS = new Set(['localhost', '127.0.0.1']);
-// Vercel preview URLs for this project only, e.g.
+// Vercel preview URLs for this project and team only, e.g.
 // marketingverse-home-abc123-ricardo-korda-s-projects.vercel.app
-const PREVIEW_HOST = /^marketingverse-home-[a-z0-9-]+\.vercel\.app$/;
+// marketingverse-home-git-<branch>-ricardo-korda-s-projects.vercel.app
+const PREVIEW_HOST = /^marketingverse-home-[a-z0-9-]+-ricardo-korda-s-projects\.vercel\.app$/;
 
 export const MAX_BODY_BYTES = 16 * 1024;
 

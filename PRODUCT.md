@@ -18,7 +18,7 @@ Visitors are usually evaluating whether to book a demo, buy a package or order a
 
 ## Product Purpose
 
-Marketingverse is a Florida-based marketing agency. Its website (the-marketingverse.com) explains the services, shows proof of work, and turns visitors into demo bookings, package purchases and photography or headshot orders. Success means qualified visitors take one of those actions.
+Marketingverse is a Florida-based marketing agency. Its website (home.the-marketingverse.com; the apex and www domains redirect there) explains the services, shows proof of work, and turns visitors into demo bookings, package purchases and photography or headshot orders. Success means qualified visitors take one of those actions.
 
 ## Positioning
 
