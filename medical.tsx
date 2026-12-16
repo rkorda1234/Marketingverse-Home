@@ -23,8 +23,8 @@ const COPY = {
   en: {
     navCta: 'Book a call',
     eyebrow: 'For Miami med spas & dental practices',
-    h1a: 'Stop paying for leads.',
-    h1b: 'Start filling your calendar.',
+    h1a: "You don't need more leads.",
+    h1b: 'You need more booked patients.',
     heroAlt: 'Patient smiling during a facial treatment at a med spa',
     stepAlts: ['Doctor filming a video for her practice', 'Doctor talking with a new patient', 'Front desk answering a patient call', 'Dental patient happy with her new smile'],
     finalAlt: 'Woman on her phone at home in the evening',
@@ -128,8 +128,8 @@ const COPY = {
   es: {
     navCta: 'Agenda una llamada',
     eyebrow: 'Para med spas y clínicas dentales en Miami',
-    h1a: 'Deja de pagar por leads.',
-    h1b: 'Empieza a llenar tu agenda.',
+    h1a: 'No necesitas más leads.',
+    h1b: 'Necesitas más pacientes agendados.',
     heroAlt: 'Paciente sonriendo durante un tratamiento facial en un med spa',
     stepAlts: ['Doctora grabando un video para su clínica', 'Doctor conversando con un paciente nuevo', 'Recepción contestando la llamada de un paciente', 'Paciente dental feliz con su nueva sonrisa'],
     finalAlt: 'Mujer con su teléfono en casa por la noche',
