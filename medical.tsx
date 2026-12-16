@@ -25,6 +25,9 @@ const COPY = {
     eyebrow: 'For Miami med spas & dental practices',
     h1a: 'Stop paying for leads.',
     h1b: 'Start filling your calendar.',
+    heroAlt: 'Patient smiling during a facial treatment at a med spa',
+    stepAlts: ['Doctor filming a video for her practice', 'Doctor talking with a new patient', 'Front desk answering a patient call', 'Dental patient happy with her new smile'],
+    finalAlt: 'Woman on her phone at home in the evening',
     sub: 'We run your content, patient magnets, instant follow-up and Meta ads as one system, and we report on one number: booked consults.',
     ctaReport: 'Get my free competitor ad report',
     ctaCall: 'Book a call',
@@ -127,6 +130,9 @@ const COPY = {
     eyebrow: 'Para med spas y clínicas dentales en Miami',
     h1a: 'Deja de pagar por leads.',
     h1b: 'Empieza a llenar tu agenda.',
+    heroAlt: 'Paciente sonriendo durante un tratamiento facial en un med spa',
+    stepAlts: ['Doctora grabando un video para su clínica', 'Doctor conversando con un paciente nuevo', 'Recepción contestando la llamada de un paciente', 'Paciente dental feliz con su nueva sonrisa'],
+    finalAlt: 'Mujer con su teléfono en casa por la noche',
     sub: 'Manejamos tu contenido, regalos para pacientes, respuesta inmediata y anuncios en Meta como un solo sistema, y te reportamos un solo número: consultas agendadas.',
     ctaReport: 'Quiero mi reporte gratis de la competencia',
     ctaCall: 'Agenda una llamada',
@@ -236,6 +242,7 @@ const TEAM = [
 ] as const;
 
 const STEP_ICONS = [Camera, Gift, MessageCircle, Megaphone];
+const STEP_IMAGES = ['step-filming', 'step-consult', 'step-frontdesk', 'step-dentist'];
 const WHY_ICONS = [Languages, Camera, Users, ShieldCheck, CalendarCheck, Eye];
 
 function initialLang(): Lang {
@@ -401,6 +408,23 @@ function MedicalPage() {
               </ul>
             </RevealOnScroll>
           </div>
+          <RevealOnScroll>
+            <div className="max-w-6xl mx-auto mt-12 md:mt-16 mv-glass rounded-[2rem] md:rounded-[2.5rem] p-2 md:p-3">
+              <picture>
+                <source media="(min-width: 768px)" srcSet="/medical/hero-wide-1400.webp 1400w, /medical/hero-wide-2400.webp 2400w" sizes="(min-width: 1200px) 1130px, 95vw" />
+                <img
+                  src="/medical/hero-tall-800.webp"
+                  srcSet="/medical/hero-tall-800.webp 800w, /medical/hero-tall-1200.webp 1200w"
+                  sizes="95vw"
+                  alt={t.heroAlt}
+                  width={1200}
+                  height={900}
+                  {...{ fetchpriority: "high" }}
+                  className="w-full aspect-[4/3] md:aspect-[16/7] object-cover rounded-[1.6rem] md:rounded-[2rem]"
+                />
+              </picture>
+            </div>
+          </RevealOnScroll>
         </header>
 
         {/* ── Problem ── */}
@@ -463,13 +487,24 @@ function MedicalPage() {
                 const Icon = STEP_ICONS[i];
                 return (
                   <RevealOnScroll key={s.t} delay={i * 80}>
-                    <div className="mv-glass mv-lift rounded-3xl p-7 h-full flex flex-col">
-                      <div className="flex items-center justify-between mb-8">
+                    <div className="mv-glass mv-lift rounded-3xl p-3 pb-7 h-full flex flex-col">
+                      <img
+                        src={`/medical/${STEP_IMAGES[i]}-600.webp`}
+                        srcSet={`/medical/${STEP_IMAGES[i]}-600.webp 600w, /medical/${STEP_IMAGES[i]}-1000.webp 1000w`}
+                        sizes="(min-width: 1024px) 270px, (min-width: 640px) 45vw, 90vw"
+                        alt={t.stepAlts[i]}
+                        width={1000}
+                        height={750}
+                        loading="lazy"
+                        decoding="async"
+                        className="w-full aspect-[4/3] object-cover rounded-[1.25rem] mb-6"
+                      />
+                      <div className="px-4 flex items-center justify-between mb-5">
                         <span className="w-12 h-12 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center"><Icon size={22} /></span>
                         <span className="text-xs font-bold text-neutral-300 tracking-widest">0{i + 1}</span>
                       </div>
-                      <h3 className="text-lg font-bold mb-3 leading-snug">{s.t}</h3>
-                      <p className="text-neutral-500 text-[15px] leading-relaxed">{s.d}</p>
+                      <h3 className="px-4 text-lg font-bold mb-3 leading-snug">{s.t}</h3>
+                      <p className="px-4 text-neutral-500 text-[15px] leading-relaxed">{s.d}</p>
                     </div>
                   </RevealOnScroll>
                 );
@@ -614,14 +649,32 @@ function MedicalPage() {
         {/* ── Final CTA ── */}
         <section className="py-20 md:py-28 px-5">
           <RevealOnScroll>
-            <div className="max-w-3xl mx-auto text-center">
-              <h2 className="text-3xl md:text-5xl font-bold tracking-tight leading-[1.1] mb-5">
-                {t.finalH2a} <span className="font-serif font-normal italic text-indigo-600">{t.finalH2b}</span>
-              </h2>
-              <p className="text-lg text-neutral-500 mb-10">{t.finalSub}</p>
-              <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
-                <PrimaryBtn label={t.ctaReport} big />
-                <button onClick={open} className="px-7 py-4 rounded-full font-semibold text-base mv-glass hover:bg-white transition-colors">{t.ctaCall}</button>
+            <div className="max-w-6xl mx-auto grid lg:grid-cols-[0.9fr_1.1fr] gap-10 lg:gap-16 items-center">
+              <div className="mv-glass rounded-[2rem] p-2 md:p-3 max-w-xl w-full mx-auto">
+                <picture>
+                  <source media="(min-width: 1024px)" srcSet="/medical/phone-tall-700.webp 700w, /medical/phone-tall-1100.webp 1100w" sizes="460px" />
+                  <img
+                    src="/medical/phone-wide-800.webp"
+                    srcSet="/medical/phone-wide-800.webp 800w, /medical/phone-wide-1200.webp 1200w"
+                    sizes="(min-width: 640px) 560px, 92vw"
+                    alt={t.finalAlt}
+                    width={1200}
+                    height={900}
+                    loading="lazy"
+                    decoding="async"
+                    className="w-full aspect-[4/3] lg:aspect-[4/5] object-cover rounded-[1.6rem]"
+                  />
+                </picture>
+              </div>
+              <div className="text-center lg:text-left">
+                <h2 className="text-3xl md:text-5xl font-bold tracking-tight leading-[1.1] mb-5">
+                  {t.finalH2a} <span className="font-serif font-normal italic text-indigo-600">{t.finalH2b}</span>
+                </h2>
+                <p className="text-lg text-neutral-500 mb-10">{t.finalSub}</p>
+                <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3">
+                  <PrimaryBtn label={t.ctaReport} big />
+                  <button onClick={open} className="px-7 py-4 rounded-full font-semibold text-base mv-glass hover:bg-white transition-colors">{t.ctaCall}</button>
+                </div>
               </div>
             </div>
           </RevealOnScroll>
