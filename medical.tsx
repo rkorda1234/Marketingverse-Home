@@ -58,7 +58,7 @@ const COPY = {
     howH2a: 'Four parts.',
     howH2b: 'One team.',
     steps: [
-      { t: 'Content that earns trust', d: 'We come to your practice and shoot real content with you and your team. No stock photos. Patients see who they will meet before they book.' },
+      { t: 'Content that earns trust', d: 'Real content, shot at your practice, with you and your team. Patients see who they will meet before they book.' },
       { t: 'A reason to reach out', d: 'A lead magnet your patients actually want: a 60-second treatment quiz, an honest price menu, or a first-to-know list for specials. Value first, discount second.' },
       { t: 'An answer in under a minute', d: 'Every DM, form and missed call gets a reply in under a minute, in English or Spanish, day or night, with a link straight to your calendar.' },
       { t: 'Ads that bring the right patients', d: "Meta ads built from what is already working in your area, then tested and adjusted every week." },
@@ -163,7 +163,7 @@ const COPY = {
     howH2a: 'Cuatro partes.',
     howH2b: 'Un solo equipo.',
     steps: [
-      { t: 'Contenido que genera confianza', d: 'Vamos a tu práctica y grabamos contenido real contigo y tu equipo. Nada de fotos de banco. El paciente ve a quién va a conocer antes de agendar.' },
+      { t: 'Contenido que genera confianza', d: 'Contenido real, grabado en tu práctica, contigo y tu equipo. El paciente ve a quién va a conocer antes de agendar.' },
       { t: 'Una razón para escribirte', d: 'Un regalo que tus pacientes de verdad quieren: un quiz de 60 segundos para saber qué tratamiento le conviene, un menú de precios honesto o una lista VIP de promociones. Primero valor, después descuento.' },
       { t: 'Respuesta en menos de un minuto', d: 'Cada DM, formulario y llamada perdida recibe respuesta en menos de un minuto, en inglés o en español, de día o de noche, con un enlace directo a tu agenda.' },
       { t: 'Anuncios que traen a los pacientes correctos', d: 'Anuncios en Meta basados en lo que ya funciona en tu zona, probados y ajustados cada semana.' },
