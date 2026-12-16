@@ -8,11 +8,12 @@
     { "source": "/saaga", "destination": "/saaga.html" },
     { "source": "/saaga-phase-2", "destination": "/saaga-phase-2.html" },
     { "source": "/realtors", "destination": "/realtors.html" },
+    { "source": "/medical", "destination": "/medical.html" },
     { "source": "/prime-group", "destination": "/prime-group.html" },
     { "source": "/prime-group-proposal", "destination": "/prime-group-proposal.html" },
     { "source": "/prime-group/prepform", "destination": "/prime-group-prepform.html" },
     { "source": "/prime-group-story", "destination": "/prime-group-story.html" },
     { "source": "/miami-display-proposal", "destination": "/miami-display-proposal.html" },
-    { "source": "/((?!thank-you|avanti-way|saaga-phase-2|saaga|realtors|prime-group-proposal|prime-group|miami-display-proposal).*)", "destination": "/index.html" }
+    { "source": "/((?!thank-you|avanti-way|saaga-phase-2|saaga|realtors|medical|prime-group-proposal|prime-group|miami-display-proposal).*)", "destination": "/index.html" }
   ]
 }
