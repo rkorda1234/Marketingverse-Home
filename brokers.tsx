@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import ReactDOM from 'react-dom/client';
 import {
   ArrowRight, Plus, Minus, Check, X, Layers, UserMinus, EyeOff, FileText, CalendarCheck,
-  ArrowRightLeft, Users, ShieldCheck, Building2, MessageCircle, LayoutDashboard, Star,
+  ArrowRightLeft, Users,
 } from 'lucide-react';
 import './index.css';
 import { AbstractBackground } from './components/AbstractBackground';
@@ -20,7 +20,7 @@ const T = {
   eyebrow: 'Broker Engine · for Florida brokers and team leads',
   h1a: 'One system for your whole brokerage.',
   h1b: 'Not eleven logins.',
-  sub: 'Broker Engine puts your CRM, texts, calls, email, calendars, reviews and agent onboarding in one platform the brokerage owns. We set it up and move everything over for you.',
+  sub: 'CRM, texts, calls, email, reviews and agent onboarding in one platform your brokerage owns. We set it up for you.',
   ctaReport: 'Get my free tech stack report',
   ctaCall: 'Book a call',
   ctaShort: 'Get my free report',
@@ -30,15 +30,15 @@ const T = {
   probH2a: 'Most brokerages don\'t have a software problem.',
   probH2b: 'They have too much of it.',
   problems: [
-    { icon: Layers, t: 'A tool for everything', d: 'A CRM, an email tool, a phone system, a texting app, a scheduler, and something to glue it together. Each bill looks small. Nobody has added up the total.' },
-    { icon: UserMinus, t: 'Leads leave with agents', d: 'When every agent works leads from a personal phone or their own CRM, the follow-up history walks out the door with them.' },
-    { icon: EyeOff, t: 'No view of follow-up', d: 'With leads spread across tools, there is no single place to see who called back, who didn\'t, and which leads went cold.' },
+    { icon: Layers, t: 'A tool for everything', d: 'Six small bills nobody has added up.' },
+    { icon: UserMinus, t: 'Leads leave with agents', d: 'Personal phones and CRMs walk out the door.' },
+    { icon: EyeOff, t: 'No view of follow-up', d: 'No one place shows who called back.' },
   ],
 
   costEyebrow: 'Where the money goes',
   costH2a: 'The price on the pricing page',
   costH2b: 'is rarely the bill.',
-  costSub: 'Most real estate CRMs list somewhere between $49 and $150 per agent a month. Then the extras start, and they show up on different invoices.',
+  costSub: 'Most real estate CRMs list at $49–$150 per agent a month. Then come the extras:',
   costs: [
     { t: 'Extra users', d: 'Per-seat pricing grows with every agent you add.' },
     { t: 'Text message credits', d: 'Texting is often billed on top, by volume.' },
@@ -50,10 +50,38 @@ const T = {
   ],
   costNote: 'Typical list prices in 2026. Your report uses your own numbers.',
 
+  showEyebrow: 'See it working',
+  showH2a: 'Built on a platform',
+  showH2b: 'your agents will use.',
+  showcase: [
+    { img: 'workflow', w: 1600, h: 1012, t: 'Follow-up that runs itself', d: 'Texts, emails and tasks go out the moment a lead comes in.', points: ['Instant lead follow-up', 'Missed-call text back', 'Tasks for every agent'] },
+    { img: 'mobile', w: 717, h: 1540, t: 'Your agents run it from their phone', d: 'Calls, texts, pipeline and calendar in one app.', points: ['Built-in dialer and texting', 'Pipeline on the go', 'Every conversation in one inbox'] },
+  ],
+
+  planEyebrow: 'Pricing',
+  planH2a: 'One monthly bill.',
+  planH2b: 'Not six.',
+  planNote: 'Prices per brokerage, per month. Need ads management or more done-for-you work? Ask about a custom plan on the call.',
+  plans: [
+    {
+      name: 'Essential', price: '$450', tag: 'For brokerages getting organized',
+      features: ['CRM, pipelines and one shared inbox', 'Monthly newsletter + 2 email campaigns', '2 SMS campaigns', 'Landing page, 10 forms, 3 calendars', 'Google and Facebook review requests', 'Social media planner', '2 automated workflows'],
+      link: 'https://billing.the-marketingverse.com/subscribe/012b590903e576e21bb2f16ffd298a88a7726ba08b65d6ccad482bf477cf719e/CRM_Essential_Brokers',
+    },
+    {
+      name: 'Pro', price: '$850', tag: 'For brokerages growing their agents', best: true,
+      features: ['Everything in Essential', 'Branded landing page for your agents', '6 branded emails for your agents', 'WhatsApp in the same inbox', 'Google and Facebook ads reporting', 'Bi-weekly newsletter', '5 workflows, 6 SMS campaigns, unlimited forms'],
+      link: 'https://billing.the-marketingverse.com/subscribe/012b590903e576e21bb2f16ffd298a88a7726ba08b65d6ccad482bf477cf719e/CRM_Brokers_Pro',
+    },
+  ],
+  planCta: 'Book a call',
+  planBuy: 'or subscribe now',
+  planBest: 'Most popular',
+
   replEyebrow: 'What one system covers',
   replH2a: 'Replace the stack.',
   replH2b: 'Keep what works.',
-  replSub: 'We are honest about this part. Broker Engine replaces most of the day-to-day tools. A few things should stay where they are.',
+  replSub: 'Most day-to-day tools go. A few should stay.',
   replaces: [
     'CRM and pipelines',
     'Texting and email campaigns',
@@ -75,7 +103,7 @@ const T = {
   reportEyebrow: 'Free for Florida brokerages',
   reportH2a: 'Your Tech Stack',
   reportH2b: 'Savings Report.',
-  reportSub: 'Tell us what your brokerage pays for and we send back one page within 48 hours. Then, if you want, we walk you through it on a 45-minute call.',
+  reportSub: 'Tell us what you pay for. Get one page back within 48 hours.',
   reportItems: [
     'What your brokerage spends on software every month',
     'Where your tools overlap, and where you pay twice',
@@ -88,22 +116,10 @@ const T = {
   howH2a: 'From report',
   howH2b: 'to running.',
   steps: [
-    { icon: FileText, t: 'Your free report', d: 'One page on what you pay today, where tools overlap, and what one system would replace.' },
-    { icon: CalendarCheck, t: '45-minute walkthrough', d: 'We go through your report and your current setup, and tell you honestly whether Broker Engine is a fit.' },
-    { icon: ArrowRightLeft, t: 'We move everything over', d: 'Contacts, pipelines and lead sources are migrated for you, so your team keeps working while we switch.' },
-    { icon: Users, t: 'Your agents get onboarded', d: 'Each agent gets set up with their own branded page and follow-ups, inside the system the brokerage owns.' },
-  ],
-
-  whyEyebrow: 'Built for brokerages',
-  whyH2a: 'What makes it',
-  whyH2b: 'different',
-  why: [
-    { icon: ShieldCheck, t: 'The brokerage owns the leads', d: 'Every lead, call and text lives in one system you control. When an agent leaves, the leads stay.' },
-    { icon: Building2, t: 'Built for brokers, not solo agents', d: 'Pipelines, onboarding and reporting set up for a brokerage and its agents from day one.' },
-    { icon: Users, t: 'Agents actually use it', d: 'Branded pages, emails and follow-ups ready for each agent, so the system helps them close instead of adding work.' },
-    { icon: MessageCircle, t: 'Every channel in one inbox', d: 'Texts, email, calls, Facebook, Instagram and WhatsApp conversations in one place.' },
-    { icon: LayoutDashboard, t: 'See who is following up', d: 'One view of every lead, every agent and every stage, without asking around.' },
-    { icon: Star, t: 'Reviews on autopilot', d: 'Review requests go out after every closing, so your Google and Facebook ratings keep growing.' },
+    { icon: FileText, t: 'Free report', d: 'What you pay today.' },
+    { icon: CalendarCheck, t: '45-minute call', d: 'An honest fit check.' },
+    { icon: ArrowRightLeft, t: 'We set it up', d: 'Contacts and pipelines moved over.' },
+    { icon: Users, t: 'Agents onboarded', d: 'Branded pages, ready to use.' },
   ],
 
   teamEyebrow: 'The team',
@@ -120,7 +136,7 @@ const T = {
     { q: 'Do I have to switch everything at once?', a: 'No. We start with what saves you the most, usually the CRM, texting and email, and move the rest in stages. Your team keeps working the whole time.' },
     { q: 'What happens to my current contacts and pipelines?', a: 'We migrate them for you from your current CRM, including your lead sources, so nothing gets lost and nobody has to retype a contact.' },
     { q: 'Will my agents actually use it?', a: 'That is the point of setting it up for them. Each agent gets a branded page and ready-made follow-ups, and we train your team as part of onboarding.' },
-    { q: 'What does it cost?', a: 'It depends on the number of agents and what you need. We go through it on the call, side by side with what your report shows you pay today.' },
+    { q: 'What does it cost?', a: 'Essential is $450 a month and Pro is $850 a month, for the brokerage. Larger brokerages that want ads management and more done-for-you work get a custom plan on the call.' },
     { q: 'Is the report really free?', a: 'Yes. It is one page about your current tools and costs. You keep it whether or not we work together.' },
     { q: 'Who is this for?', a: 'Brokers, broker-owners and team leads with 5 or more agents. If you are an individual agent, our agent services are a better fit.' },
   ],
@@ -327,10 +343,23 @@ function BrokersPage() {
             </RevealOnScroll>
           </div>
           <RevealOnScroll>
-            <div className="max-w-2xl mx-auto mt-12 md:mt-16 mv-glass rounded-[2rem] md:rounded-[2.5rem] p-2 md:p-3 relative">
-              <div className="absolute -top-16 -left-10 w-56 h-56 bg-indigo-300/25 rounded-full blur-3xl pointer-events-none" />
-              <div className="absolute -bottom-16 -right-10 w-56 h-56 bg-violet-300/25 rounded-full blur-3xl pointer-events-none" />
-              <div className="relative"><SampleReport /></div>
+            <div className="max-w-6xl mx-auto mt-12 md:mt-16 relative">
+              <div className="absolute -top-16 -left-10 w-72 h-72 bg-indigo-300/25 rounded-full blur-3xl pointer-events-none" />
+              <div className="absolute -bottom-16 -right-10 w-72 h-72 bg-violet-300/25 rounded-full blur-3xl pointer-events-none" />
+              <div className="relative mv-glass rounded-[1.6rem] md:rounded-[2.2rem] p-2 md:p-3">
+                <img
+                  src="/brokers/pipeline-1600.webp"
+                  srcSet="/brokers/pipeline-900.webp 900w, /brokers/pipeline-1600.webp 1600w"
+                  sizes="(max-width: 1200px) 100vw, 1150px"
+                  width={1600} height={1012}
+                  alt="Broker Engine pipeline with every lead by stage"
+                  className="w-full h-auto rounded-[1.2rem] md:rounded-[1.7rem] block"
+                  fetchPriority="high"
+                />
+              </div>
+              <div className="hidden lg:block absolute -bottom-10 -right-6 w-[360px] shadow-2xl rounded-[2rem] rotate-[1.5deg]">
+                <SampleReport />
+              </div>
             </div>
           </RevealOnScroll>
         </header>
@@ -360,6 +389,41 @@ function BrokersPage() {
                   </RevealOnScroll>
                 );
               })}
+            </div>
+          </div>
+        </section>
+
+        {/* ── Showcase ── */}
+        <section className="py-20 md:py-28 px-5">
+          <div className="max-w-6xl mx-auto">
+            <RevealOnScroll>
+              <Eyebrow>{T.showEyebrow}</Eyebrow>
+              <h2 className="text-3xl md:text-5xl font-bold tracking-tight text-center max-w-3xl mx-auto leading-[1.1] mb-14 md:mb-20">
+                {T.showH2a} <span className="font-serif font-normal italic text-violet-600">{T.showH2b}</span>
+              </h2>
+            </RevealOnScroll>
+            <div className="space-y-16 md:space-y-24">
+              {T.showcase.map((b, i) => (
+                <div key={b.t} className="grid lg:grid-cols-[1.25fr_1fr] gap-8 lg:gap-14 items-center">
+                  <RevealOnScroll className={i % 2 ? 'lg:order-2' : ''}>
+                    <div className={`mv-glass rounded-[2rem] p-2 md:p-3 ${b.h > b.w ? 'max-w-[300px] mx-auto' : ''}`}>
+                      <img src={`/brokers/${b.img}-${b.w}.webp`} width={b.w} height={b.h} loading="lazy" alt={b.t} className="w-full h-auto rounded-[1.5rem] block" />
+                    </div>
+                  </RevealOnScroll>
+                  <RevealOnScroll delay={120} className={i % 2 ? 'lg:order-1' : ''}>
+                    <h3 className="text-2xl md:text-4xl font-bold tracking-tight mb-3">{b.t}</h3>
+                    <p className="text-lg text-neutral-500 mb-6">{b.d}</p>
+                    <ul className="space-y-3">
+                      {b.points.map(pt => (
+                        <li key={pt} className="flex items-center gap-3 font-medium text-neutral-800">
+                          <span className="shrink-0 w-7 h-7 rounded-full bg-indigo-50 text-indigo-600 flex items-center justify-center"><Check size={14} /></span>
+                          {pt}
+                        </li>
+                      ))}
+                    </ul>
+                  </RevealOnScroll>
+                </div>
+              ))}
             </div>
           </div>
         </section>
@@ -412,18 +476,52 @@ function BrokersPage() {
               {T.costs.map((c, i) => (
                 <RevealOnScroll key={c.t} delay={(i % 4) * 60}>
                   <div className="mv-glass rounded-2xl p-5 h-full">
-                    <p className="flex items-center gap-2 font-bold text-neutral-900 mb-1.5"><Plus size={15} className="text-violet-600 shrink-0" />{c.t}</p>
-                    <p className="text-sm text-neutral-500 leading-relaxed">{c.d}</p>
+                    <p className="flex items-center gap-2 font-semibold text-neutral-900"><Plus size={15} className="text-violet-600 shrink-0" />{c.t}</p>
                   </div>
                 </RevealOnScroll>
               ))}
               <RevealOnScroll delay={180}>
-                <button onClick={open} className="w-full h-full min-h-[96px] rounded-2xl bg-black text-white p-5 text-left font-semibold flex items-center justify-between gap-3 hover:bg-neutral-800 transition-colors">
+                <button onClick={open} className="w-full h-full min-h-[64px] rounded-2xl bg-black text-white p-5 text-left font-semibold flex items-center justify-between gap-3 hover:bg-neutral-800 transition-colors">
                   {T.ctaShort}<ArrowRight size={18} />
                 </button>
               </RevealOnScroll>
             </div>
             <p className="text-xs text-neutral-400 text-center mt-6">{T.costNote}</p>
+          </div>
+        </section>
+
+        {/* ── Pricing ── */}
+        <section className="py-20 md:py-28 px-5">
+          <div className="max-w-5xl mx-auto">
+            <RevealOnScroll>
+              <Eyebrow>{T.planEyebrow}</Eyebrow>
+              <h2 className="text-3xl md:text-5xl font-bold tracking-tight text-center mb-14">
+                {T.planH2a} <span className="font-serif font-normal italic text-indigo-600">{T.planH2b}</span>
+              </h2>
+            </RevealOnScroll>
+            <div className="grid md:grid-cols-2 gap-5">
+              {T.plans.map((pl, i) => (
+                <RevealOnScroll key={pl.name} delay={i * 80}>
+                  <div className={`relative rounded-[2rem] p-8 md:p-10 h-full flex flex-col ${pl.best ? 'bg-[#0a0a0a] text-white shadow-2xl' : 'mv-glass'}`}>
+                    {pl.best && <span className="absolute top-6 right-6 text-xs font-semibold px-3 py-1 rounded-full bg-indigo-500 text-white">{T.planBest}</span>}
+                    <p className="text-xl font-bold">{pl.name}</p>
+                    <p className={`text-sm mb-6 ${pl.best ? 'text-neutral-400' : 'text-neutral-500'}`}>{pl.tag}</p>
+                    <p className="mb-8"><span className="text-5xl font-bold tracking-tight">{pl.price}</span><span className={pl.best ? 'text-neutral-400' : 'text-neutral-500'}> /month</span></p>
+                    <ul className="space-y-3 mb-10 flex-1">
+                      {pl.features.map(f => (
+                        <li key={f} className="flex items-start gap-3">
+                          <span className={`shrink-0 mt-0.5 w-5 h-5 rounded-full flex items-center justify-center ${pl.best ? 'bg-indigo-500 text-white' : 'bg-black text-white'}`}><Check size={11} /></span>
+                          <span className={pl.best ? 'text-neutral-200' : 'text-neutral-700'}>{f}</span>
+                        </li>
+                      ))}
+                    </ul>
+                    <button onClick={open} className={`w-full rounded-full py-4 font-semibold transition-colors ${pl.best ? 'bg-white text-black hover:bg-neutral-100' : 'bg-black text-white hover:bg-neutral-800'}`}>{T.planCta}</button>
+                    <a href={pl.link} target="_blank" rel="noopener noreferrer" className={`mt-3 text-center text-sm underline underline-offset-4 ${pl.best ? 'text-neutral-400 hover:text-white' : 'text-neutral-500 hover:text-black'}`}>{T.planBuy}</a>
+                  </div>
+                </RevealOnScroll>
+              ))}
+            </div>
+            <p className="text-sm text-neutral-500 text-center mt-8 max-w-2xl mx-auto">{T.planNote}</p>
           </div>
         </section>
 
@@ -480,34 +578,6 @@ function BrokersPage() {
                       </div>
                       <h3 className="text-lg font-bold mb-3 leading-snug">{s.t}</h3>
                       <p className="text-neutral-500 text-[15px] leading-relaxed">{s.d}</p>
-                    </div>
-                  </RevealOnScroll>
-                );
-              })}
-            </div>
-          </div>
-        </section>
-
-        {/* ── Why us ── */}
-        <section className="py-20 md:py-28 px-5">
-          <div className="max-w-6xl mx-auto">
-            <RevealOnScroll>
-              <Eyebrow>{T.whyEyebrow}</Eyebrow>
-              <h2 className="text-3xl md:text-5xl font-bold tracking-tight text-center mb-14">
-                {T.whyH2a} <span className="font-serif font-normal italic text-violet-600">{T.whyH2b}</span>
-              </h2>
-            </RevealOnScroll>
-            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
-              {T.why.map((w, i) => {
-                const Icon = w.icon;
-                return (
-                  <RevealOnScroll key={w.t} delay={(i % 3) * 80}>
-                    <div className="mv-glass rounded-3xl p-7 h-full flex gap-5">
-                      <span className="shrink-0 w-11 h-11 rounded-xl bg-black text-white flex items-center justify-center"><Icon size={19} /></span>
-                      <div>
-                        <h3 className="font-bold mb-1.5">{w.t}</h3>
-                        <p className="text-neutral-500 text-[15px] leading-relaxed">{w.d}</p>
-                      </div>
                     </div>
                   </RevealOnScroll>
                 );
