@@ -111,7 +111,7 @@ const T = {
   planH2a: 'One monthly bill.',
   planH2b: 'Not six.',
 
-  planNote: 'Every agent gets their own account inside the brokerage\'s system. One-time $450 brokerage setup on both plans. Agents\' texting and calling usage is billed at cost. Bigger brokerage or want ads managed? Ask about a custom plan on the call.',
+  planNote: 'Every agent gets their own account inside the brokerage\'s system. One-time $450 brokerage setup on both plans. Texting and calling usage is paid at cost by the agent or the brokerage. Bigger brokerage or want ads managed? Ask about a custom plan on the call.',
   plans: [
     {
       name: 'Essential', price: '$450', tag: 'For brokerages up to 10 agents', seats: '+ $149 one-time setup per agent account',
