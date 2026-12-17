@@ -35,6 +35,21 @@ const T = {
     { icon: EyeOff, t: 'No view of follow-up', d: 'With leads spread across tools, there is no single place to see who called back, who didn\'t, and which leads went cold.' },
   ],
 
+  costEyebrow: 'Where the money goes',
+  costH2a: 'The price on the pricing page',
+  costH2b: 'is rarely the bill.',
+  costSub: 'Most real estate CRMs list somewhere between $49 and $150 per agent a month. Then the extras start, and they show up on different invoices.',
+  costs: [
+    { t: 'Extra users', d: 'Per-seat pricing grows with every agent you add.' },
+    { t: 'Text message credits', d: 'Texting is often billed on top, by volume.' },
+    { t: 'IDX website hosting', d: 'Search sites are frequently a separate plan.' },
+    { t: 'Lead generation add-ons', d: 'Lead packages and ad tools priced on their own.' },
+    { t: 'Setup and onboarding fees', d: 'One-time fees before anyone logs in.' },
+    { t: 'Annual contracts', d: 'Hard to leave, even when the team stops using it.' },
+    { t: 'Zapier to connect it all', d: 'One more subscription, just to make the others talk.' },
+  ],
+  costNote: 'Typical list prices in 2026. Your report uses your own numbers.',
+
   replEyebrow: 'What one system covers',
   replH2a: 'Replace the stack.',
   replH2b: 'Keep what works.',
@@ -380,6 +395,35 @@ function BrokersPage() {
                 </RevealOnScroll>
               ))}
             </div>
+          </div>
+        </section>
+
+        {/* ── Hidden costs ── */}
+        <section className="py-20 md:py-28 px-5">
+          <div className="max-w-6xl mx-auto">
+            <RevealOnScroll>
+              <Eyebrow>{T.costEyebrow}</Eyebrow>
+              <h2 className="text-3xl md:text-5xl font-bold tracking-tight text-center max-w-3xl mx-auto leading-[1.1] mb-5">
+                {T.costH2a} <span className="font-serif font-normal italic">{T.costH2b}</span>
+              </h2>
+              <p className="text-lg text-neutral-500 leading-relaxed text-center max-w-2xl mx-auto mb-12">{T.costSub}</p>
+            </RevealOnScroll>
+            <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-3">
+              {T.costs.map((c, i) => (
+                <RevealOnScroll key={c.t} delay={(i % 4) * 60}>
+                  <div className="mv-glass rounded-2xl p-5 h-full">
+                    <p className="flex items-center gap-2 font-bold text-neutral-900 mb-1.5"><Plus size={15} className="text-violet-600 shrink-0" />{c.t}</p>
+                    <p className="text-sm text-neutral-500 leading-relaxed">{c.d}</p>
+                  </div>
+                </RevealOnScroll>
+              ))}
+              <RevealOnScroll delay={180}>
+                <button onClick={open} className="w-full h-full min-h-[96px] rounded-2xl bg-black text-white p-5 text-left font-semibold flex items-center justify-between gap-3 hover:bg-neutral-800 transition-colors">
+                  {T.ctaShort}<ArrowRight size={18} />
+                </button>
+              </RevealOnScroll>
+            </div>
+            <p className="text-xs text-neutral-400 text-center mt-6">{T.costNote}</p>
           </div>
         </section>
 
