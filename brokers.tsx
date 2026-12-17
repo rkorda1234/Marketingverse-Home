@@ -1,0 +1,571 @@
+import React, { useEffect, useState } from 'react';
+import ReactDOM from 'react-dom/client';
+import {
+  ArrowRight, Plus, Minus, Check, X, Layers, UserMinus, EyeOff, FileText, CalendarCheck,
+  ArrowRightLeft, Users, ShieldCheck, Building2, MessageCircle, LayoutDashboard, Star,
+} from 'lucide-react';
+import './index.css';
+import { AbstractBackground } from './components/AbstractBackground';
+import { RevealOnScroll } from './components/RevealOnScroll';
+import { captureAdAttribution, getGHLFormSrc } from './utils/adAttribution';
+
+const MV_LOGO = '/logo.png';
+const MV_LOGO_FALLBACK = 'https://assets.cdn.filesafe.space/CFAAUO2gnPooyim4LdoM/media/6a189e3df58810f313b623a3.png';
+// Discovery Call (45 min), the same calendar the rest of the site uses.
+const BOOKING_URL = 'https://api.leadconnectorhq.com/widget/booking/8pROsd9gdPhAtmnP5YHd';
+
+// English only (Ricky, Dec 17 2026). No prices and no AI claims on this page.
+const T = {
+  navCta: 'Book a call',
+  eyebrow: 'Broker Engine · for Florida brokers and team leads',
+  h1a: 'One system for your whole brokerage.',
+  h1b: 'Not eleven logins.',
+  sub: 'Broker Engine puts your CRM, texts, calls, email, calendars, reviews and agent onboarding in one platform the brokerage owns. We set it up and move everything over for you.',
+  ctaReport: 'Get my free tech stack report',
+  ctaCall: 'Book a call',
+  ctaShort: 'Get my free report',
+  trust: ['We migrate your contacts', 'Branded pages for your agents', 'Miami-based team'],
+
+  probEyebrow: 'The real problem',
+  probH2a: 'Most brokerages don\'t have a software problem.',
+  probH2b: 'They have too much of it.',
+  problems: [
+    { icon: Layers, t: 'A tool for everything', d: 'A CRM, an email tool, a phone system, a texting app, a scheduler, and something to glue it together. Each bill looks small. Nobody has added up the total.' },
+    { icon: UserMinus, t: 'Leads leave with agents', d: 'When every agent works leads from a personal phone or their own CRM, the follow-up history walks out the door with them.' },
+    { icon: EyeOff, t: 'No view of follow-up', d: 'With leads spread across tools, there is no single place to see who called back, who didn\'t, and which leads went cold.' },
+  ],
+
+  replEyebrow: 'What one system covers',
+  replH2a: 'Replace the stack.',
+  replH2b: 'Keep what works.',
+  replSub: 'We are honest about this part. Broker Engine replaces most of the day-to-day tools. A few things should stay where they are.',
+  replaces: [
+    'CRM and pipelines',
+    'Texting and email campaigns',
+    'Phone calls and missed-call text back',
+    'Calendars and booking links',
+    'Forms and landing pages',
+    'Review requests (Google and Facebook)',
+    'Social media scheduling',
+    'Automated follow-up',
+    'Agent onboarding and branded agent pages',
+  ],
+  keepTitle: 'What you usually keep',
+  keeps: [
+    'Florida contracts and e-sign tools',
+    'MLS and IDX search',
+    'Accounting and payroll',
+  ],
+
+  reportEyebrow: 'Free for Florida brokerages',
+  reportH2a: 'Your Tech Stack',
+  reportH2b: 'Savings Report.',
+  reportSub: 'Tell us what your brokerage pays for and we send back one page within 48 hours. Then, if you want, we walk you through it on a 45-minute call.',
+  reportItems: [
+    'What your brokerage spends on software every month',
+    'Where your tools overlap, and where you pay twice',
+    'What one connected system would replace',
+    'What you should keep, so nothing breaks',
+  ],
+  reportNote: 'No cost and no obligation. Built for brokerages and teams with 5 or more agents.',
+
+  howEyebrow: 'How it works',
+  howH2a: 'From report',
+  howH2b: 'to running.',
+  steps: [
+    { icon: FileText, t: 'Your free report', d: 'One page on what you pay today, where tools overlap, and what one system would replace.' },
+    { icon: CalendarCheck, t: '45-minute walkthrough', d: 'We go through your report and your current setup, and tell you honestly whether Broker Engine is a fit.' },
+    { icon: ArrowRightLeft, t: 'We move everything over', d: 'Contacts, pipelines and lead sources are migrated for you, so your team keeps working while we switch.' },
+    { icon: Users, t: 'Your agents get onboarded', d: 'Each agent gets set up with their own branded page and follow-ups, inside the system the brokerage owns.' },
+  ],
+
+  whyEyebrow: 'Built for brokerages',
+  whyH2a: 'What makes it',
+  whyH2b: 'different',
+  why: [
+    { icon: ShieldCheck, t: 'The brokerage owns the leads', d: 'Every lead, call and text lives in one system you control. When an agent leaves, the leads stay.' },
+    { icon: Building2, t: 'Built for brokers, not solo agents', d: 'Pipelines, onboarding and reporting set up for a brokerage and its agents from day one.' },
+    { icon: Users, t: 'Agents actually use it', d: 'Branded pages, emails and follow-ups ready for each agent, so the system helps them close instead of adding work.' },
+    { icon: MessageCircle, t: 'Every channel in one inbox', d: 'Texts, email, calls, Facebook, Instagram and WhatsApp conversations in one place.' },
+    { icon: LayoutDashboard, t: 'See who is following up', d: 'One view of every lead, every agent and every stage, without asking around.' },
+    { icon: Star, t: 'Reviews on autopilot', d: 'Review requests go out after every closing, so your Google and Facebook ratings keep growing.' },
+  ],
+
+  teamEyebrow: 'The team',
+  teamH2a: 'Real people.',
+  teamH2b: 'Right here in Miami.',
+  roles: { ricky: 'Founder & CEO', mari: 'Creative Director', nati: 'Project Manager', vale: 'Content Creator', leo: 'Content Creator', adri: 'Marketing Specialist' },
+
+  reviewsEyebrow: 'What our clients say',
+
+  faqEyebrow: 'Questions',
+  faqH2a: 'Before you',
+  faqH2b: 'book',
+  faq: [
+    { q: 'Do I have to switch everything at once?', a: 'No. We start with what saves you the most, usually the CRM, texting and email, and move the rest in stages. Your team keeps working the whole time.' },
+    { q: 'What happens to my current contacts and pipelines?', a: 'We migrate them for you from your current CRM, including your lead sources, so nothing gets lost and nobody has to retype a contact.' },
+    { q: 'Will my agents actually use it?', a: 'That is the point of setting it up for them. Each agent gets a branded page and ready-made follow-ups, and we train your team as part of onboarding.' },
+    { q: 'What does it cost?', a: 'It depends on the number of agents and what you need. We go through it on the call, side by side with what your report shows you pay today.' },
+    { q: 'Is the report really free?', a: 'Yes. It is one page about your current tools and costs. You keep it whether or not we work together.' },
+    { q: 'Who is this for?', a: 'Brokers, broker-owners and team leads with 5 or more agents. If you are an individual agent, our agent services are a better fit.' },
+  ],
+
+  finalH2a: 'Add up what your brokerage pays for.',
+  finalH2b: 'We\'ll do the math.',
+  finalSub: 'One page, within 48 hours, free.',
+
+  modalTitle: 'Book a time',
+  close: 'Close',
+  privacy: 'Privacy Policy',
+  rights: 'All rights reserved.',
+};
+
+const TEAM = [
+  { key: 'ricky', name: 'Ricky', img: '/team/ricky.png' },
+  { key: 'mari', name: 'Mari', img: '/team/mari.png' },
+  { key: 'nati', name: 'Nati', img: '/team/nati.png' },
+  { key: 'vale', name: 'Vale', img: '/team/vale.png' },
+  { key: 'leo', name: 'Leo', img: '/team/leo.png' },
+  { key: 'adri', name: 'Adri', img: '/team/adri.png' },
+] as const;
+
+// Sample report card in the hero. Amounts are blurred on purpose: it shows the
+// shape of the report, not real numbers.
+const SAMPLE_ROWS = [
+  { tool: 'CRM', note: 'Overlaps with email tool' },
+  { tool: 'Email marketing', note: 'Overlaps with CRM' },
+  { tool: 'Phone system', note: '' },
+  { tool: 'Texting app', note: 'Overlaps with phone' },
+  { tool: 'Scheduling', note: '' },
+  { tool: 'Zapier', note: 'Only glues the others' },
+];
+
+// ── Cursor fix (the main site hides the system cursor for its custom one) ────
+const CursorFix: React.FC = () => (
+  <style>{`*, *::before, *::after { cursor: auto !important; } a, button, [role="button"], summary { cursor: pointer !important; }`}</style>
+);
+
+// ── Reviews (same GHL widget as the rest of the site) ────────────────────────
+const ReviewsWidget: React.FC = () => {
+  useEffect(() => {
+    const src = 'https://reputationhub.site/reputation/assets/review-widget.js';
+    if (!document.querySelector(`script[src="${src}"]`)) {
+      const s = document.createElement('script');
+      s.src = src;
+      s.async = true;
+      document.body.appendChild(s);
+    }
+  }, []);
+  return (
+    <iframe
+      className="lc_reviews_widget"
+      src="https://reputationhub.site/reputation/widgets/review_widget/CFAAUO2gnPooyim4LdoM"
+      frameBorder={0}
+      scrolling="no"
+      style={{ minWidth: '100%', width: '100%', border: 'none' }}
+      title="Google Reviews"
+    />
+  );
+};
+
+// ── Booking modal ─────────────────────────────────────────────────────────────
+const BookingModal: React.FC<{ open: boolean; onClose: () => void }> = ({ open, onClose }) => {
+  useEffect(() => {
+    document.body.style.overflow = open ? 'hidden' : '';
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') onClose(); };
+    if (open) window.addEventListener('keydown', onKey);
+    return () => { document.body.style.overflow = ''; window.removeEventListener('keydown', onKey); };
+  }, [open, onClose]);
+  if (!open) return null;
+  return (
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6" onClick={onClose} role="dialog" aria-modal="true" aria-label={T.modalTitle}>
+      <div className="absolute inset-0 bg-black/60 backdrop-blur-sm" />
+      <div className="relative bg-white rounded-2xl sm:rounded-3xl shadow-2xl w-full max-w-2xl overflow-hidden" style={{ height: '92vh', maxHeight: 860 }} onClick={e => e.stopPropagation()}>
+        <button onClick={onClose} aria-label={T.close} className="absolute top-3 right-3 z-10 w-9 h-9 rounded-full bg-neutral-100 hover:bg-neutral-200 flex items-center justify-center text-neutral-600 transition-colors">
+          <X size={15} />
+        </button>
+        <iframe src={getGHLFormSrc(BOOKING_URL)} style={{ width: '100%', height: '100%', border: 'none' }} title={T.modalTitle} />
+      </div>
+    </div>
+  );
+};
+
+const Eyebrow: React.FC<{ children: React.ReactNode; light?: boolean; center?: boolean }> = ({ children, light, center = true }) => (
+  <p className={`text-[11px] font-bold uppercase tracking-[0.25em] mb-4 ${light ? 'text-indigo-300' : 'text-neutral-400'} ${center ? 'text-center' : ''}`}>{children}</p>
+);
+
+const FaqItem: React.FC<{ q: string; a: string }> = ({ q, a }) => {
+  const [open, setOpen] = useState(false);
+  return (
+    <div className="mv-glass rounded-2xl">
+      <button onClick={() => setOpen(o => !o)} aria-expanded={open} className="w-full flex items-center justify-between gap-4 text-left px-6 py-5">
+        <span className="font-semibold text-neutral-900 text-[15px] md:text-base">{q}</span>
+        <span className="shrink-0 w-8 h-8 rounded-full bg-black text-white flex items-center justify-center">
+          {open ? <Minus size={15} /> : <Plus size={15} />}
+        </span>
+      </button>
+      {open && <p className="px-6 pb-6 -mt-1 text-neutral-500 leading-relaxed text-[15px]">{a}</p>}
+    </div>
+  );
+};
+
+const SampleReport: React.FC = () => (
+  <div className="bg-white rounded-[1.6rem] md:rounded-[2rem] p-6 md:p-9 text-left">
+    <div className="flex items-start justify-between gap-4 mb-6">
+      <div>
+        <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-neutral-400 mb-1.5">Sample · Tech Stack Savings Report</p>
+        <p className="text-xl md:text-2xl font-bold tracking-tight">Your Brokerage, <span className="font-serif font-normal italic text-indigo-600">25 agents</span></p>
+      </div>
+      <img src={MV_LOGO} alt="" aria-hidden="true" className="h-7 w-auto opacity-80 hidden sm:block" onError={e => { (e.currentTarget as HTMLImageElement).src = MV_LOGO_FALLBACK; }} />
+    </div>
+    <div className="divide-y divide-neutral-100 border-y border-neutral-100">
+      {SAMPLE_ROWS.map(r => (
+        <div key={r.tool} className="flex items-center justify-between gap-4 py-3">
+          <div className="min-w-0">
+            <p className="font-semibold text-[15px]">{r.tool}</p>
+            {r.note && <p className="text-xs text-amber-600 font-medium">{r.note}</p>}
+          </div>
+          <span className="shrink-0 font-mono text-sm text-neutral-700 select-none blur-[5px]" aria-hidden="true">$000/mo</span>
+        </div>
+      ))}
+    </div>
+    <div className="mt-5 grid grid-cols-2 gap-3">
+      <div className="rounded-2xl bg-neutral-50 px-4 py-3">
+        <p className="text-[10px] font-bold uppercase tracking-widest text-neutral-400 mb-1">Monthly total</p>
+        <p className="font-mono font-bold text-lg select-none blur-[6px]" aria-hidden="true">$0,000</p>
+      </div>
+      <div className="rounded-2xl bg-indigo-50 px-4 py-3">
+        <p className="text-[10px] font-bold uppercase tracking-widest text-indigo-400 mb-1">Overlaps found</p>
+        <p className="font-bold text-lg text-indigo-700">3 tools</p>
+      </div>
+    </div>
+  </div>
+);
+
+// ── Page ──────────────────────────────────────────────────────────────────────
+function BrokersPage() {
+  const [booking, setBooking] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => { captureAdAttribution(); }, []);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  const open = () => setBooking(true);
+  const close = React.useCallback(() => setBooking(false), []);
+
+  const PrimaryBtn: React.FC<{ label: string; big?: boolean }> = ({ label, big }) => (
+    <button
+      onClick={open}
+      className={`inline-flex items-center justify-center gap-2 bg-black text-white font-semibold rounded-full hover:shadow-[0_14px_36px_-10px_rgba(0,0,0,.55)] hover:-translate-y-0.5 transition-all ${big ? 'px-8 py-4 text-base' : 'px-6 py-3.5 text-[15px]'}`}
+    >
+      {label} <ArrowRight size={17} />
+    </button>
+  );
+
+  return (
+    <div className="relative min-h-screen overflow-x-clip text-[#0a0a0a] antialiased" style={{ fontFamily: "'Geist', ui-sans-serif, system-ui, sans-serif" }}>
+      <CursorFix />
+      <AbstractBackground />
+
+      <div className="relative z-10">
+        {/* ── Nav ── */}
+        <nav className={`fixed top-0 inset-x-0 z-40 transition-all duration-300 ${scrolled ? 'mv-glass border-b border-white/40' : ''}`}>
+          <div className="max-w-6xl mx-auto px-5 flex items-center justify-between gap-3" style={{ height: 72 }}>
+            <a href="/" aria-label="Marketingverse">
+              <img src={MV_LOGO} alt="Marketingverse" className="h-9 w-auto" onError={e => { (e.currentTarget as HTMLImageElement).src = MV_LOGO_FALLBACK; }} />
+            </a>
+            <button onClick={open} className="inline-flex items-center gap-2 bg-black text-white text-sm font-semibold px-5 py-2.5 rounded-full hover:bg-neutral-800 transition-colors">
+              {T.navCta}
+            </button>
+          </div>
+        </nav>
+
+        {/* ── Hero ── */}
+        <header className="pt-36 md:pt-44 pb-12 md:pb-16 px-5">
+          <div className="max-w-4xl mx-auto text-center">
+            <RevealOnScroll>
+              <span className="inline-flex items-center gap-2 mv-glass rounded-full px-4 py-1.5 text-xs font-semibold text-neutral-600 mb-7">
+                <span className="w-1.5 h-1.5 rounded-full bg-indigo-500" />
+                {T.eyebrow}
+              </span>
+              <h1 className="text-[2.6rem] leading-[1.05] sm:text-6xl md:text-7xl font-bold tracking-tight mb-6">
+                {T.h1a}<br />
+                <span className="font-serif font-normal italic text-indigo-600">{T.h1b}</span>
+              </h1>
+              <p className="text-lg md:text-xl text-neutral-500 max-w-2xl mx-auto leading-relaxed mb-10">{T.sub}</p>
+              <div className="flex flex-col sm:flex-row items-center justify-center gap-3 mb-10">
+                <PrimaryBtn label={T.ctaReport} big />
+                <button onClick={open} className="px-7 py-4 rounded-full font-semibold text-base mv-glass hover:bg-white transition-colors">
+                  {T.ctaCall}
+                </button>
+              </div>
+              <ul className="flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm text-neutral-500">
+                {T.trust.map(x => (
+                  <li key={x} className="flex items-center gap-2"><Check size={15} className="text-indigo-500" />{x}</li>
+                ))}
+              </ul>
+            </RevealOnScroll>
+          </div>
+          <RevealOnScroll>
+            <div className="max-w-2xl mx-auto mt-12 md:mt-16 mv-glass rounded-[2rem] md:rounded-[2.5rem] p-2 md:p-3 relative">
+              <div className="absolute -top-16 -left-10 w-56 h-56 bg-indigo-300/25 rounded-full blur-3xl pointer-events-none" />
+              <div className="absolute -bottom-16 -right-10 w-56 h-56 bg-violet-300/25 rounded-full blur-3xl pointer-events-none" />
+              <div className="relative"><SampleReport /></div>
+            </div>
+          </RevealOnScroll>
+        </header>
+
+        {/* ── Problem ── */}
+        <section className="py-20 md:py-28 px-5">
+          <div className="max-w-6xl mx-auto">
+            <RevealOnScroll>
+              <Eyebrow>{T.probEyebrow}</Eyebrow>
+              <h2 className="text-3xl md:text-5xl font-bold tracking-tight text-center max-w-3xl mx-auto leading-[1.1] mb-14">
+                {T.probH2a} <span className="font-serif font-normal italic">{T.probH2b}</span>
+              </h2>
+            </RevealOnScroll>
+            <div className="grid md:grid-cols-3 gap-5">
+              {T.problems.map((p, i) => {
+                const Icon = p.icon;
+                return (
+                  <RevealOnScroll key={p.t} delay={i * 80}>
+                    <div className="mv-glass mv-lift rounded-3xl p-8 h-full">
+                      <div className="flex items-center justify-between mb-6">
+                        <span className="w-12 h-12 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center"><Icon size={22} /></span>
+                        <span className="font-serif italic text-4xl text-indigo-500/60 leading-none">0{i + 1}</span>
+                      </div>
+                      <h3 className="text-xl font-bold mb-3">{p.t}</h3>
+                      <p className="text-neutral-500 leading-relaxed">{p.d}</p>
+                    </div>
+                  </RevealOnScroll>
+                );
+              })}
+            </div>
+          </div>
+        </section>
+
+        {/* ── Replace vs keep ── */}
+        <section className="py-20 md:py-28 px-5">
+          <div className="max-w-6xl mx-auto grid lg:grid-cols-[1fr_1.15fr] gap-12 lg:gap-16 items-start">
+            <RevealOnScroll>
+              <Eyebrow center={false}>{T.replEyebrow}</Eyebrow>
+              <h2 className="text-3xl md:text-5xl font-bold tracking-tight leading-[1.1] mb-6">
+                {T.replH2a} <span className="font-serif font-normal italic text-violet-600">{T.replH2b}</span>
+              </h2>
+              <p className="text-lg text-neutral-500 leading-relaxed mb-8">{T.replSub}</p>
+              <div className="mv-glass rounded-2xl p-6">
+                <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-neutral-400 mb-4">{T.keepTitle}</p>
+                <ul className="space-y-2.5">
+                  {T.keeps.map(k => (
+                    <li key={k} className="flex items-center gap-3 text-neutral-600">
+                      <span className="w-6 h-6 rounded-full bg-neutral-100 text-neutral-500 flex items-center justify-center shrink-0"><Minus size={13} /></span>
+                      {k}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </RevealOnScroll>
+            <div className="grid sm:grid-cols-2 gap-3">
+              {T.replaces.map((r, i) => (
+                <RevealOnScroll key={r} delay={(i % 2) * 60}>
+                  <div className="mv-glass rounded-2xl px-5 py-4 flex gap-3 items-center h-full">
+                    <span className="shrink-0 w-7 h-7 rounded-full bg-black text-white flex items-center justify-center"><Check size={14} /></span>
+                    <p className="text-neutral-800 font-medium leading-snug">{r}</p>
+                  </div>
+                </RevealOnScroll>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* ── Free report (dark) ── */}
+        <section className="py-12 md:py-20 px-5">
+          <RevealOnScroll>
+            <div className="max-w-6xl mx-auto rounded-[2.5rem] bg-[#0a0a0a] text-white relative overflow-hidden px-7 py-14 md:px-16 md:py-20">
+              <div className="absolute inset-0 pointer-events-none bg-[radial-gradient(ellipse_at_top_left,_rgba(99,102,241,0.35)_0%,_transparent_55%)]" />
+              <div className="absolute inset-0 pointer-events-none bg-[radial-gradient(ellipse_at_bottom_right,_rgba(124,58,237,0.3)_0%,_transparent_55%)]" />
+              <div className="absolute inset-0 pointer-events-none opacity-[0.07]" style={{ backgroundImage: 'radial-gradient(circle, #fff 1px, transparent 1px)', backgroundSize: '24px 24px' }} />
+              <div className="relative grid lg:grid-cols-2 gap-10 lg:gap-16 items-center">
+                <div>
+                  <Eyebrow light center={false}>{T.reportEyebrow}</Eyebrow>
+                  <h2 className="text-3xl md:text-5xl font-bold tracking-tight leading-[1.1] mb-5">
+                    {T.reportH2a} <span className="font-serif font-normal italic text-indigo-300">{T.reportH2b}</span>
+                  </h2>
+                  <p className="text-neutral-400 text-lg leading-relaxed mb-8">{T.reportSub}</p>
+                  <button onClick={open} className="inline-flex items-center gap-2 bg-white text-black font-semibold rounded-full px-7 py-4 hover:-translate-y-0.5 transition-transform">
+                    {T.ctaReport} <ArrowRight size={17} />
+                  </button>
+                  <p className="text-neutral-500 text-sm mt-4">{T.reportNote}</p>
+                </div>
+                <ul className="space-y-3">
+                  {T.reportItems.map(item => (
+                    <li key={item} className="flex gap-4 items-start rounded-2xl border border-white/10 bg-white/[0.04] px-5 py-4">
+                      <span className="shrink-0 mt-0.5 w-6 h-6 rounded-full bg-indigo-500 flex items-center justify-center"><Check size={14} /></span>
+                      <span className="text-neutral-200 leading-relaxed">{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          </RevealOnScroll>
+        </section>
+
+        {/* ── How it works ── */}
+        <section className="py-20 md:py-28 px-5">
+          <div className="max-w-6xl mx-auto">
+            <RevealOnScroll>
+              <Eyebrow>{T.howEyebrow}</Eyebrow>
+              <h2 className="text-3xl md:text-5xl font-bold tracking-tight text-center mb-14">
+                {T.howH2a} <span className="font-serif font-normal italic text-indigo-600">{T.howH2b}</span>
+              </h2>
+            </RevealOnScroll>
+            <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+              {T.steps.map((s, i) => {
+                const Icon = s.icon;
+                return (
+                  <RevealOnScroll key={s.t} delay={i * 80}>
+                    <div className="mv-glass mv-lift rounded-3xl p-7 h-full flex flex-col">
+                      <div className="flex items-center justify-between mb-6">
+                        <span className="w-12 h-12 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center"><Icon size={22} /></span>
+                        <span className="text-xs font-bold text-neutral-300 tracking-widest">0{i + 1}</span>
+                      </div>
+                      <h3 className="text-lg font-bold mb-3 leading-snug">{s.t}</h3>
+                      <p className="text-neutral-500 text-[15px] leading-relaxed">{s.d}</p>
+                    </div>
+                  </RevealOnScroll>
+                );
+              })}
+            </div>
+          </div>
+        </section>
+
+        {/* ── Why us ── */}
+        <section className="py-20 md:py-28 px-5">
+          <div className="max-w-6xl mx-auto">
+            <RevealOnScroll>
+              <Eyebrow>{T.whyEyebrow}</Eyebrow>
+              <h2 className="text-3xl md:text-5xl font-bold tracking-tight text-center mb-14">
+                {T.whyH2a} <span className="font-serif font-normal italic text-violet-600">{T.whyH2b}</span>
+              </h2>
+            </RevealOnScroll>
+            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+              {T.why.map((w, i) => {
+                const Icon = w.icon;
+                return (
+                  <RevealOnScroll key={w.t} delay={(i % 3) * 80}>
+                    <div className="mv-glass rounded-3xl p-7 h-full flex gap-5">
+                      <span className="shrink-0 w-11 h-11 rounded-xl bg-black text-white flex items-center justify-center"><Icon size={19} /></span>
+                      <div>
+                        <h3 className="font-bold mb-1.5">{w.t}</h3>
+                        <p className="text-neutral-500 text-[15px] leading-relaxed">{w.d}</p>
+                      </div>
+                    </div>
+                  </RevealOnScroll>
+                );
+              })}
+            </div>
+          </div>
+        </section>
+
+        {/* ── Team ── */}
+        <section className="py-20 md:py-28 px-5">
+          <div className="max-w-6xl mx-auto">
+            <RevealOnScroll>
+              <Eyebrow>{T.teamEyebrow}</Eyebrow>
+              <h2 className="text-3xl md:text-5xl font-bold tracking-tight text-center mb-12">
+                {T.teamH2a} <span className="font-serif font-normal italic text-indigo-600">{T.teamH2b}</span>
+              </h2>
+            </RevealOnScroll>
+            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4 md:gap-5">
+              {TEAM.map((m, i) => (
+                <RevealOnScroll key={m.key} delay={i * 60}>
+                  <div className="mv-glass mv-lift rounded-3xl p-5 flex flex-col items-center text-center gap-3">
+                    <div className="w-20 h-20 rounded-full overflow-hidden ring-2 ring-white/70 shadow-md">
+                      <img src={m.img} alt={m.name} loading="lazy" className="w-full h-full object-cover object-top" />
+                    </div>
+                    <div>
+                      <p className="font-bold text-sm">{m.name}</p>
+                      <p className="text-neutral-400 text-xs mt-0.5 leading-snug">{T.roles[m.key]}</p>
+                    </div>
+                  </div>
+                </RevealOnScroll>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* ── Reviews ── */}
+        <section className="py-12 md:py-16 px-5">
+          <div className="max-w-5xl mx-auto">
+            <RevealOnScroll>
+              <Eyebrow>{T.reviewsEyebrow}</Eyebrow>
+              <ReviewsWidget />
+            </RevealOnScroll>
+          </div>
+        </section>
+
+        {/* ── FAQ ── */}
+        <section className="py-20 md:py-28 px-5">
+          <div className="max-w-3xl mx-auto">
+            <RevealOnScroll>
+              <Eyebrow>{T.faqEyebrow}</Eyebrow>
+              <h2 className="text-3xl md:text-5xl font-bold tracking-tight text-center mb-12">
+                {T.faqH2a} <span className="font-serif font-normal italic text-violet-600">{T.faqH2b}</span>
+              </h2>
+            </RevealOnScroll>
+            <div className="space-y-3">
+              {T.faq.map(f => <FaqItem key={f.q} q={f.q} a={f.a} />)}
+            </div>
+          </div>
+        </section>
+
+        {/* ── Final CTA ── */}
+        <section className="py-20 md:py-28 px-5">
+          <RevealOnScroll>
+            <div className="max-w-4xl mx-auto text-center">
+              <h2 className="text-3xl md:text-5xl font-bold tracking-tight leading-[1.1] mb-5">
+                {T.finalH2a} <span className="font-serif font-normal italic text-indigo-600">{T.finalH2b}</span>
+              </h2>
+              <p className="text-lg text-neutral-500 mb-10">{T.finalSub}</p>
+              <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
+                <PrimaryBtn label={T.ctaReport} big />
+                <button onClick={open} className="px-7 py-4 rounded-full font-semibold text-base mv-glass hover:bg-white transition-colors">{T.ctaCall}</button>
+              </div>
+            </div>
+          </RevealOnScroll>
+        </section>
+
+        {/* ── Footer ── */}
+        <footer className="border-t border-neutral-200/70 pt-10 pb-28 sm:pb-10 px-5">
+          <div className="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-neutral-400">
+            <a href="/"><img src={MV_LOGO} alt="Marketingverse" className="h-7 w-auto opacity-70" onError={e => { (e.currentTarget as HTMLImageElement).src = MV_LOGO_FALLBACK; }} /></a>
+            <div className="flex items-center gap-5">
+              <a href="/privacy-policy" className="hover:text-neutral-700 transition-colors">{T.privacy}</a>
+              <span>© {new Date().getFullYear()} Marketingverse. {T.rights}</span>
+            </div>
+          </div>
+        </footer>
+      </div>
+
+      {/* Mobile sticky CTA */}
+      <div className="sm:hidden fixed bottom-4 inset-x-4 z-30">
+        <button onClick={open} className="w-full bg-black text-white font-semibold rounded-full py-4 shadow-[0_14px_36px_-10px_rgba(0,0,0,.6)] flex items-center justify-center gap-2">
+          {T.ctaShort} <ArrowRight size={17} />
+        </button>
+      </div>
+
+      <BookingModal open={booking} onClose={close} />
+    </div>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById('root')!).render(
+  <React.StrictMode>
+    <BrokersPage />
+  </React.StrictMode>
+);

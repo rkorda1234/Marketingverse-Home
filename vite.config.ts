@@ -18,6 +18,7 @@ export default defineConfig({
         'saaga-phase-2': 'saaga-phase-2.html',
         realtors: 'realtors.html',
         medical: 'medical.html',
+        brokers: 'brokers.html',
         'prime-group': 'prime-group.html',
         'prime-group-proposal': 'prime-group-proposal.html',
         'prime-group-prepform': 'prime-group-prepform.html',
