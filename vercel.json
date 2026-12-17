@@ -28,6 +28,10 @@
       "destination": "/medical.html"
     },
     {
+      "source": "/brokers/report",
+      "destination": "/brokers-report.html"
+    },
+    {
       "source": "/brokers",
       "destination": "/brokers.html"
     },

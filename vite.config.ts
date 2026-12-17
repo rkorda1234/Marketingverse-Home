@@ -19,6 +19,7 @@ export default defineConfig({
         realtors: 'realtors.html',
         medical: 'medical.html',
         brokers: 'brokers.html',
+        'brokers-report': 'brokers-report.html',
         'prime-group': 'prime-group.html',
         'prime-group-proposal': 'prime-group-proposal.html',
         'prime-group-prepform': 'prime-group-prepform.html',
