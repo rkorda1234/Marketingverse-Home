@@ -10,7 +10,7 @@ import { captureAdAttribution, getGHLFormSrc } from './utils/adAttribution';
 //   /brokers/report?n={{contact.first_name}}&b={{contact.company_name}}&size={{contact.size_of_team_or_brokerage}}
 //     &spend={{contact.monthly_software_spend}}&tools={{contact.tools_they_pay_for}}
 // Everything shown comes from those answers. English only. The savings chart uses the public plan prices
-// (Essential $450, Pro $850, + $450 one-time setup). AI agents may be mentioned (Ricky, Dec 17 2026).
+// (Essential $450 up to 10 agents + $149/agent once; Pro $850 incl. 10 agents + $39/agent/mo; $450 brokerage setup). AI agents may be mentioned (Ricky, Dec 17 2026).
 
 const MV_LOGO = '/logo.png';
 const MV_LOGO_FALLBACK = 'https://assets.cdn.filesafe.space/CFAAUO2gnPooyim4LdoM/media/6a189e3df58810f313b623a3.png';
@@ -184,26 +184,29 @@ const H2: React.FC<{ children: React.ReactNode }> = ({ children }) => (
 const COVERS = ['Contracts and e-sign', 'CRM and pipelines', 'Texting and email campaigns', 'Phone calls and missed-call text back', 'Calendars and booking links', 'Forms and landing pages', 'Review requests (Google and Facebook)', 'Social media scheduling', 'Automated follow-up', 'Agent onboarding and branded agent pages'];
 
 // Savings model. Midpoint of the spend range the lead picked, compared with the plan we would
-// most likely recommend (Essential for 1-5 agents, Pro otherwise) plus the one-time setup.
+// recommend for their size: Essential up to 10 agents, Pro above. Agent count = a typical value for the band.
 const SETUP = 450;
+const AGENTS: Record<string, number> = { '1-5': 4, '5-30': 15, '30-100': 50, '>100': 100 };
 function savingsModel(spend: [number, number] | null, size: string) {
   if (!spend) return null;
   const current = spend[1] ? (spend[0] + spend[1]) / 2 : spend[0];
-  const small = /^1\s*-\s*5$/.test(size.trim());
-  const plan = small ? { name: 'Essential', price: 450 } : { name: 'Pro', price: 850 };
-  if (current <= plan.price) return null;
-  const at = (m: number) => current * m - (SETUP + plan.price * m);
+  const n = AGENTS[size.replace(/\s/g, '')] ?? 15;
+  const plan = n <= 10
+    ? { name: 'Essential', monthly: 450, oneTime: SETUP + 149 * n, n }
+    : { name: 'Pro', monthly: 850 + (n - 10) * 39, oneTime: SETUP, n };
+  if (current <= plan.monthly) return null;
+  const at = (m: number) => current * m - (plan.oneTime + plan.monthly * m);
   return { current, plan, y1: at(12), y3: at(36) };
 }
 
-const SavingsChart: React.FC<{ current: number; plan: number }> = ({ current, plan }) => {
+const SavingsChart: React.FC<{ current: number; plan: number; oneTime: number }> = ({ current, plan, oneTime }) => {
   const W = 640, H = 260, L = 64, R = 44, T0 = 20, B = 36, months = 36;
-  const max = Math.max(current * months, SETUP + plan * months);
+  const max = Math.max(current * months, oneTime + plan * months);
   const x = (m: number) => L + (m / months) * (W - L - R);
   const y = (v: number) => T0 + (1 - v / max) * (H - T0 - B);
   const pts = (f: (m: number) => number) => Array.from({ length: months + 1 }, (_, m) => `${x(m).toFixed(1)},${y(f(m)).toFixed(1)}`);
   const cur = (m: number) => current * m;
-  const be = (m: number) => SETUP + plan * m;
+  const be = (m: number) => oneTime + plan * m;
   const area = `M${pts(cur).join(' L')} L${pts(be).reverse().join(' L')} Z`;
   const ticks = [0, 12, 24, 36];
   const k = (v: number) => v >= 1000 ? `$${Math.round(v / 1000)}k` : `$${Math.round(v)}`;
@@ -358,13 +361,13 @@ function ReportPage() {
             {model && (
               <section className="mb-12">
                 <H2>What you could save over time</H2>
-                <p className="text-neutral-500 mb-6">If the tools marked Covered move into one system on the {model.plan.name} plan (${model.plan.price} a month plus a one-time {money(SETUP)} setup), the difference adds up every month.</p>
+                <p className="text-neutral-500 mb-6">If the tools marked Covered move into one system on the {model.plan.name} plan with about {model.plan.n} agent accounts ({money(model.plan.monthly)} a month plus {money(model.plan.oneTime)} one-time setup), the difference adds up every month.</p>
                 <div className="grid grid-cols-2 gap-3 mb-6">
                   <div className="rounded-2xl bg-indigo-50 p-5"><p className="text-xs font-semibold text-indigo-500 mb-1">Year 1</p><p className="text-2xl font-bold text-indigo-700">{money(Math.round(model.y1))}</p></div>
                   <div className="rounded-2xl bg-indigo-50 p-5"><p className="text-xs font-semibold text-indigo-500 mb-1">Over 3 years</p><p className="text-2xl font-bold text-indigo-700">{money(Math.round(model.y3))}</p></div>
                 </div>
-                <SavingsChart current={model.current} plan={model.plan.price} />
-                <p className="text-xs text-neutral-400 mt-3">Estimate. Uses the middle of the spend range you picked ({money(model.current)} a month). Tools you keep, like MLS dues, lower it. We confirm real numbers on the call.</p>
+                <SavingsChart current={model.current} plan={model.plan.monthly} oneTime={model.plan.oneTime} />
+                <p className="text-xs text-neutral-400 mt-3">Estimate. Uses the middle of the spend range you picked ({money(model.current)} a month) and a typical agent count for your team size. Tools you keep, like MLS dues, lower it. We confirm real numbers on the call.</p>
               </section>
             )}
 

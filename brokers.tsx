@@ -110,17 +110,17 @@ const T = {
   planEyebrow: 'Pricing',
   planH2a: 'One monthly bill.',
   planH2b: 'Not six.',
-  planSetup: '+ $450 one-time setup',
-  planNote: 'Prices per brokerage, per month, plus a one-time $450 setup. Need ads management or more done-for-you work? Ask about a custom plan on the call.',
+
+  planNote: 'Every agent gets their own account inside the brokerage\'s system. One-time $450 brokerage setup on both plans. Agents\' texting and calling usage is billed at cost. Bigger brokerage or want ads managed? Ask about a custom plan on the call.',
   plans: [
     {
-      name: 'Essential', price: '$450', tag: 'For brokerages getting organized',
-      features: ['CRM, pipelines and one shared inbox', 'Monthly newsletter + 2 email campaigns', '2 SMS campaigns', 'Landing page, 10 forms, 3 calendars', 'Google and Facebook review requests', 'Social media planner', '2 automated workflows'],
+      name: 'Essential', price: '$450', tag: 'For brokerages up to 10 agents', seats: '+ $149 one-time setup per agent account',
+      features: ['Up to 10 agent accounts', 'CRM, pipelines and one shared inbox', 'Monthly newsletter + 2 email campaigns', '2 SMS campaigns', 'Landing page, 10 forms, 3 calendars', 'Google and Facebook review requests', 'Social media planner', '2 automated workflows'],
       link: 'https://billing.the-marketingverse.com/subscribe/012b590903e576e21bb2f16ffd298a88a7726ba08b65d6ccad482bf477cf719e/CRM_Essential_Brokers',
     },
     {
-      name: 'Pro', price: '$850', tag: 'For brokerages growing their agents', best: true,
-      features: ['Everything in Essential', 'Branded landing page for your agents', '6 branded emails for your agents', 'WhatsApp in the same inbox', 'Google and Facebook ads reporting', 'Bi-weekly newsletter', '5 workflows, 6 SMS campaigns, unlimited forms'],
+      name: 'Pro', price: '$850', tag: 'For growing brokerages', seats: '10 agent accounts included, then $39 per agent a month', best: true,
+      features: ['Everything in Essential', 'Agent account setup included', 'Branded landing page for your agents', '6 branded emails for your agents', 'WhatsApp in the same inbox', 'Google and Facebook ads reporting', 'Bi-weekly newsletter', '5 workflows, 6 SMS campaigns, unlimited forms'],
       link: 'https://billing.the-marketingverse.com/subscribe/012b590903e576e21bb2f16ffd298a88a7726ba08b65d6ccad482bf477cf719e/CRM_Brokers_Pro',
     },
   ],
@@ -164,7 +164,7 @@ const T = {
     { q: 'Do I have to switch everything at once?', a: 'No. We start with what saves you the most, usually the CRM, texting and email, and move the rest in stages. Your team keeps working the whole time.' },
     { q: 'What happens to my current contacts and pipelines?', a: 'We migrate them for you from your current CRM, including your lead sources, so nothing gets lost and nobody has to retype a contact.' },
     { q: 'Will my agents actually use it?', a: 'That is the point of setting it up for them. Each agent gets a branded page and ready-made follow-ups, and we train your team as part of onboarding.' },
-    { q: 'What does it cost?', a: 'Essential is $450 a month and Pro is $850 a month for the brokerage, plus a one-time $450 setup. Larger brokerages that want ads management and more done-for-you work get a custom plan on the call.' },
+    { q: 'What does it cost?', a: 'Essential is $450 a month for up to 10 agents, plus $149 one-time per agent account. Pro is $850 a month with 10 agents included, then $39 per agent a month, setup included. Both have a one-time $450 brokerage setup. Larger brokerages get a custom plan on the call.' },
     { q: 'Is the report really free?', a: 'Yes. It is one page about your current tools and costs. You keep it whether or not we work together.' },
     { q: 'Who is this for?', a: 'Brokers, broker-owners and team leads with 5 or more agents. If you are an individual agent, our agent services are a better fit.' },
   ],
@@ -563,7 +563,7 @@ function BrokersPage() {
                     {pl.best && <span className="absolute top-6 right-6 text-xs font-semibold px-3 py-1 rounded-full bg-indigo-500 text-white">{T.planBest}</span>}
                     <p className="text-xl font-bold">{pl.name}</p>
                     <p className={`text-sm mb-6 ${pl.best ? 'text-neutral-400' : 'text-neutral-500'}`}>{pl.tag}</p>
-                    <p className="mb-8"><span className="text-5xl font-bold tracking-tight">{pl.price}</span><span className={pl.best ? 'text-neutral-400' : 'text-neutral-500'}> /month</span><span className={`block text-sm mt-1 ${pl.best ? 'text-neutral-400' : 'text-neutral-500'}`}>{T.planSetup}</span></p>
+                    <p className="mb-8"><span className="text-5xl font-bold tracking-tight">{pl.price}</span><span className={pl.best ? 'text-neutral-400' : 'text-neutral-500'}> /month</span><span className={`block text-sm mt-1 ${pl.best ? 'text-neutral-400' : 'text-neutral-500'}`}>{pl.seats}</span></p>
                     <ul className="space-y-3 mb-10 flex-1">
                       {pl.features.map(f => (
                         <li key={f} className="flex items-start gap-3">
