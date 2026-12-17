@@ -1,8 +1,9 @@
 import React, { useEffect, useState } from 'react';
 import ReactDOM from 'react-dom/client';
 import {
-  ArrowRight, Plus, Minus, Check, X, Layers, UserMinus, EyeOff, FileText, CalendarCheck,
-  ArrowRightLeft, Users,
+  ArrowRight, Plus, Minus, Check, X, FileText, CalendarCheck,
+  ArrowRightLeft, Users, ClipboardList, Megaphone, MessageCircle, LayoutDashboard, Smartphone, Share2,
+  Target, Mail, Globe, Calendar, Zap, FileSignature, Star, CreditCard, Bot, Phone, Video,
 } from 'lucide-react';
 import './index.css';
 import { AbstractBackground } from './components/AbstractBackground';
@@ -14,7 +15,7 @@ const MV_LOGO_FALLBACK = 'https://assets.cdn.filesafe.space/CFAAUO2gnPooyim4LdoM
 // Discovery Call (45 min), the same calendar the rest of the site uses.
 const BOOKING_URL = 'https://api.leadconnectorhq.com/widget/booking/8pROsd9gdPhAtmnP5YHd';
 
-// English only (Ricky, Dec 17 2026). No prices and no AI claims on this page.
+// English only (Ricky, Dec 17 2026). Prices shown (Essential + Pro). AI agents may be mentioned for Broker Engine (Ricky, Dec 17).
 const T = {
   navCta: 'Book a call',
   eyebrow: 'Broker Engine · for Florida brokers and team leads',
@@ -25,15 +26,6 @@ const T = {
   ctaCall: 'Book a call',
   ctaShort: 'Get my free report',
   trust: ['We migrate your contacts', 'Branded pages for your agents', 'Miami-based team'],
-
-  probEyebrow: 'The real problem',
-  probH2a: 'Most brokerages don\'t have a software problem.',
-  probH2b: 'They have too much of it.',
-  problems: [
-    { icon: Layers, t: 'A tool for everything', d: 'Six small bills nobody has added up.' },
-    { icon: UserMinus, t: 'Leads leave with agents', d: 'Personal phones and CRMs walk out the door.' },
-    { icon: EyeOff, t: 'No view of follow-up', d: 'No one place shows who called back.' },
-  ],
 
   costEyebrow: 'Where the money goes',
   costH2a: 'The price on the pricing page',
@@ -50,6 +42,63 @@ const T = {
   ],
   costNote: 'Typical list prices in 2026. Your report uses your own numbers.',
 
+  caseEyebrow: 'The case study',
+  caseBrand: 'Avanti Way',
+  caseBody: 'Avanti Way Realty runs on the same Broker Engine platform and content strategy we now offer to independent brokers.',
+  caseItems: [
+    { icon: Users, t: 'Nurturing leads', d: 'Automated follow-ups and lead routing' },
+    { icon: ClipboardList, t: 'Managing operations', d: 'Transactions run through the platform' },
+    { icon: Megaphone, t: 'Content that converted', d: 'Ready-made marketing for every agent' },
+    { icon: MessageCircle, t: 'Internal communications', d: 'One place for team and agent updates' },
+  ],
+
+  cmpEyebrow: 'The real difference',
+  cmpH2a: 'Your competitors are automating.',
+  cmpH2b: 'Are you keeping up?',
+  cmpWithout: 'Without Broker Engine',
+  cmpWith: 'With Broker Engine',
+  cmpWithoutH: 'Slow, manual, and losing deals.',
+  cmpWithH: 'Fast, automated, and scaling.',
+  without: [
+    'Agents wait hours, sometimes days, to call a new lead back',
+    'Manual data entry eats hours every week',
+    'Follow-ups fall through the cracks and deals walk out the door',
+    'No view of what agents are doing or which leads are hot',
+    'Agents chase unqualified leads with no system',
+    'Growth means more headcount and more overhead',
+  ],
+  withBE: [
+    'AI agents reply to every new lead in seconds, day or night',
+    'Calls, texts and forms log to the CRM automatically',
+    'Follow-up sequences keep nurturing every lead until they convert',
+    'Live dashboards show what every agent is closing',
+    'AI agents qualify leads and book appointments before your agents step in',
+    'Grow the brokerage without burning out your team',
+  ],
+
+  featEyebrow: 'Everything in one platform',
+  featH2a: 'Every tool your brokerage needs.',
+  featH2b: 'One login.',
+  features: [
+    { icon: LayoutDashboard, t: 'Agent dashboards', d: 'Individual logins and lead tracking for every agent.' },
+    { icon: Smartphone, t: 'Mobile app', d: 'Manage leads, calls and tasks on the go.' },
+    { icon: Share2, t: 'Social planner', d: 'Plan, schedule and post across all channels.' },
+    { icon: Target, t: 'Ads launcher', d: 'Launch Facebook and Google ads with live reporting.' },
+    { icon: Mail, t: 'Email marketing', d: 'Drag-and-drop newsletters and automated campaigns.' },
+    { icon: MessageCircle, t: 'SMS and WhatsApp', d: 'Two-way messaging in one shared inbox.' },
+    { icon: Globe, t: 'Website builder', d: 'Landing pages and funnels for every listing.' },
+    { icon: Calendar, t: 'Smart calendars', d: 'Online booking and round-robin for teams.' },
+    { icon: Zap, t: 'Automations', d: 'Actions triggered by what each lead does.' },
+    { icon: FileSignature, t: 'Contracts and e-sign', d: 'Send documents and collect signatures.' },
+    { icon: Star, t: 'Reputation', d: 'Review requests that grow your Google rating.' },
+    { icon: CreditCard, t: 'Payments', d: 'Send invoices and collect payments.' },
+    { icon: Bot, t: 'AI agents', d: 'Answer, qualify and book new leads 24/7.' },
+    { icon: Phone, t: 'Phone system', d: 'Business lines with call recording and tracking.' },
+    { icon: Video, t: 'TikTok ads', d: 'Leads from TikTok campaigns land in the CRM.' },
+    { icon: FileText, t: 'QuickBooks', d: 'Accounting sync for commissions.' },
+  ],
+  featKeep: 'What usually stays: your MLS and IDX search, and your accounting.',
+
   showEyebrow: 'See it working',
   showH2a: 'Built on a platform',
   showH2b: 'your agents will use.',
@@ -61,7 +110,8 @@ const T = {
   planEyebrow: 'Pricing',
   planH2a: 'One monthly bill.',
   planH2b: 'Not six.',
-  planNote: 'Prices per brokerage, per month. Need ads management or more done-for-you work? Ask about a custom plan on the call.',
+  planSetup: '+ $450 one-time setup',
+  planNote: 'Prices per brokerage, per month, plus a one-time $450 setup. Need ads management or more done-for-you work? Ask about a custom plan on the call.',
   plans: [
     {
       name: 'Essential', price: '$450', tag: 'For brokerages getting organized',
@@ -78,32 +128,10 @@ const T = {
   planBuy: 'or subscribe now',
   planBest: 'Most popular',
 
-  replEyebrow: 'What one system covers',
-  replH2a: 'Replace the stack.',
-  replH2b: 'Keep what works.',
-  replSub: 'Most day-to-day tools go. A few should stay.',
-  replaces: [
-    'CRM and pipelines',
-    'Texting and email campaigns',
-    'Phone calls and missed-call text back',
-    'Calendars and booking links',
-    'Forms and landing pages',
-    'Review requests (Google and Facebook)',
-    'Social media scheduling',
-    'Automated follow-up',
-    'Agent onboarding and branded agent pages',
-  ],
-  keepTitle: 'What you usually keep',
-  keeps: [
-    'Florida contracts and e-sign tools',
-    'MLS and IDX search',
-    'Accounting and payroll',
-  ],
-
   reportEyebrow: 'Free for Florida brokerages',
   reportH2a: 'Your Tech Stack',
   reportH2b: 'Savings Report.',
-  reportSub: 'Tell us what you pay for. Get one page back within 48 hours.',
+  reportSub: 'Tell us what you pay for. Your one-page report arrives by text and email in minutes.',
   reportItems: [
     'What your brokerage spends on software every month',
     'Where your tools overlap, and where you pay twice',
@@ -136,14 +164,14 @@ const T = {
     { q: 'Do I have to switch everything at once?', a: 'No. We start with what saves you the most, usually the CRM, texting and email, and move the rest in stages. Your team keeps working the whole time.' },
     { q: 'What happens to my current contacts and pipelines?', a: 'We migrate them for you from your current CRM, including your lead sources, so nothing gets lost and nobody has to retype a contact.' },
     { q: 'Will my agents actually use it?', a: 'That is the point of setting it up for them. Each agent gets a branded page and ready-made follow-ups, and we train your team as part of onboarding.' },
-    { q: 'What does it cost?', a: 'Essential is $450 a month and Pro is $850 a month, for the brokerage. Larger brokerages that want ads management and more done-for-you work get a custom plan on the call.' },
+    { q: 'What does it cost?', a: 'Essential is $450 a month and Pro is $850 a month for the brokerage, plus a one-time $450 setup. Larger brokerages that want ads management and more done-for-you work get a custom plan on the call.' },
     { q: 'Is the report really free?', a: 'Yes. It is one page about your current tools and costs. You keep it whether or not we work together.' },
     { q: 'Who is this for?', a: 'Brokers, broker-owners and team leads with 5 or more agents. If you are an individual agent, our agent services are a better fit.' },
   ],
 
   finalH2a: 'Add up what your brokerage pays for.',
   finalH2b: 'We\'ll do the math.',
-  finalSub: 'One page, within 48 hours, free.',
+  finalSub: 'One page, in minutes, free.',
 
   modalTitle: 'Book a time',
   close: 'Close',
@@ -276,6 +304,7 @@ const SampleReport: React.FC = () => (
 // ── Page ──────────────────────────────────────────────────────────────────────
 function BrokersPage() {
   const [booking, setBooking] = useState(false);
+  const [withBE, setWithBE] = useState(true);
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => { captureAdAttribution(); }, []);
@@ -364,31 +393,66 @@ function BrokersPage() {
           </RevealOnScroll>
         </header>
 
-        {/* ── Problem ── */}
-        <section className="py-20 md:py-28 px-5">
+        {/* ── Case study ── */}
+        <section className="py-16 md:py-24 px-5">
+          <RevealOnScroll>
+            <div className="max-w-6xl mx-auto rounded-[2.5rem] overflow-hidden grid lg:grid-cols-2">
+              <div className="bg-[#0a0a0a] text-white p-10 md:p-16 relative overflow-hidden">
+                <div className="absolute top-0 left-0 w-72 h-72 bg-indigo-600/25 rounded-full blur-[80px] pointer-events-none" />
+                <div className="relative">
+                  <Eyebrow light center={false}>{T.caseEyebrow}</Eyebrow>
+                  <h2 className="text-3xl md:text-5xl font-bold leading-[1.1] mb-3">
+                    We helped them grow from <span className="text-indigo-300">500</span> to <span className="text-indigo-300">2,000+</span> agents
+                  </h2>
+                  <p className="text-xl font-bold tracking-[0.2em] text-neutral-500 uppercase mb-8">{T.caseBrand}</p>
+                  <p className="text-neutral-400 leading-relaxed">{T.caseBody}</p>
+                </div>
+              </div>
+              <div className="mv-glass p-10 md:p-16 flex flex-col justify-center gap-6">
+                {T.caseItems.map(c => {
+                  const Icon = c.icon;
+                  return (
+                    <div key={c.t} className="flex items-start gap-5">
+                      <span className="p-3 rounded-2xl bg-white border border-neutral-100 text-indigo-600 shadow-sm shrink-0"><Icon size={22} /></span>
+                      <div><p className="font-bold">{c.t}</p><p className="text-sm text-neutral-500 mt-0.5">{c.d}</p></div>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+          </RevealOnScroll>
+        </section>
+
+        {/* ── With vs without ── */}
+        <section className="py-16 md:py-24 px-5">
           <div className="max-w-6xl mx-auto">
             <RevealOnScroll>
-              <Eyebrow>{T.probEyebrow}</Eyebrow>
-              <h2 className="text-3xl md:text-5xl font-bold tracking-tight text-center max-w-3xl mx-auto leading-[1.1] mb-14">
-                {T.probH2a} <span className="font-serif font-normal italic">{T.probH2b}</span>
+              <Eyebrow>{T.cmpEyebrow}</Eyebrow>
+              <h2 className="text-3xl md:text-5xl font-bold tracking-tight text-center leading-[1.1] mb-10">
+                {T.cmpH2a}<br /><span className="font-serif font-normal italic">{T.cmpH2b}</span>
               </h2>
+              <div className="flex justify-center mb-10">
+                <div className="mv-glass rounded-2xl p-1.5 inline-flex gap-1">
+                  <button onClick={() => setWithBE(false)} className={`px-4 sm:px-5 py-2.5 rounded-xl text-sm font-semibold transition-colors ${!withBE ? 'bg-black text-white' : 'text-neutral-500'}`}>{T.cmpWithout}</button>
+                  <button onClick={() => setWithBE(true)} className={`px-4 sm:px-5 py-2.5 rounded-xl text-sm font-semibold transition-colors ${withBE ? 'bg-indigo-600 text-white' : 'text-neutral-500'}`}>{T.cmpWith}</button>
+                </div>
+              </div>
             </RevealOnScroll>
-            <div className="grid md:grid-cols-3 gap-5">
-              {T.problems.map((p, i) => {
-                const Icon = p.icon;
-                return (
-                  <RevealOnScroll key={p.t} delay={i * 80}>
-                    <div className="mv-glass mv-lift rounded-3xl p-8 h-full">
-                      <div className="flex items-center justify-between mb-6">
-                        <span className="w-12 h-12 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center"><Icon size={22} /></span>
-                        <span className="font-serif italic text-4xl text-indigo-500/60 leading-none">0{i + 1}</span>
-                      </div>
-                      <h3 className="text-xl font-bold mb-3">{p.t}</h3>
-                      <p className="text-neutral-500 leading-relaxed">{p.d}</p>
-                    </div>
-                  </RevealOnScroll>
-                );
-              })}
+            <div className="grid md:grid-cols-2 gap-5">
+              <div className={`mv-glass rounded-[2rem] p-8 md:p-10 transition-opacity ${withBE ? 'opacity-50' : ''}`}>
+                <span className="inline-block px-3 py-1 rounded-full bg-red-50 text-red-600 text-xs font-semibold mb-5">{T.cmpWithout}</span>
+                <h3 className="text-2xl font-bold mb-6">{T.cmpWithoutH}</h3>
+                <ul className="space-y-4">
+                  {T.without.map(x => <li key={x} className="flex gap-3 text-neutral-600"><X size={18} className="text-red-400 shrink-0 mt-0.5" />{x}</li>)}
+                </ul>
+              </div>
+              <div className={`rounded-[2rem] p-8 md:p-10 transition-opacity bg-white shadow-xl ${withBE ? '' : 'opacity-50'}`}>
+                <span className="inline-block px-3 py-1 rounded-full bg-indigo-50 text-indigo-600 text-xs font-semibold mb-5">{T.cmpWith}</span>
+                <h3 className="text-2xl font-bold mb-6">{T.cmpWithH}</h3>
+                <ul className="space-y-4">
+                  {T.withBE.map(x => <li key={x} className="flex gap-3 text-neutral-800"><Check size={18} className="text-indigo-600 shrink-0 mt-0.5" />{x}</li>)}
+                </ul>
+              </div>
             </div>
           </div>
         </section>
@@ -428,37 +492,30 @@ function BrokersPage() {
           </div>
         </section>
 
-        {/* ── Replace vs keep ── */}
-        <section className="py-20 md:py-28 px-5">
-          <div className="max-w-6xl mx-auto grid lg:grid-cols-[1fr_1.15fr] gap-12 lg:gap-16 items-start">
+        {/* ── Features grid ── */}
+        <section className="py-16 md:py-24 px-5">
+          <div className="max-w-6xl mx-auto">
             <RevealOnScroll>
-              <Eyebrow center={false}>{T.replEyebrow}</Eyebrow>
-              <h2 className="text-3xl md:text-5xl font-bold tracking-tight leading-[1.1] mb-6">
-                {T.replH2a} <span className="font-serif font-normal italic text-violet-600">{T.replH2b}</span>
+              <Eyebrow>{T.featEyebrow}</Eyebrow>
+              <h2 className="text-3xl md:text-5xl font-bold tracking-tight text-center leading-[1.1] mb-14">
+                {T.featH2a} <span className="font-serif font-normal italic text-violet-600">{T.featH2b}</span>
               </h2>
-              <p className="text-lg text-neutral-500 leading-relaxed mb-8">{T.replSub}</p>
-              <div className="mv-glass rounded-2xl p-6">
-                <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-neutral-400 mb-4">{T.keepTitle}</p>
-                <ul className="space-y-2.5">
-                  {T.keeps.map(k => (
-                    <li key={k} className="flex items-center gap-3 text-neutral-600">
-                      <span className="w-6 h-6 rounded-full bg-neutral-100 text-neutral-500 flex items-center justify-center shrink-0"><Minus size={13} /></span>
-                      {k}
-                    </li>
-                  ))}
-                </ul>
-              </div>
             </RevealOnScroll>
-            <div className="grid sm:grid-cols-2 gap-3">
-              {T.replaces.map((r, i) => (
-                <RevealOnScroll key={r} delay={(i % 2) * 60}>
-                  <div className="mv-glass rounded-2xl px-5 py-4 flex gap-3 items-center h-full">
-                    <span className="shrink-0 w-7 h-7 rounded-full bg-black text-white flex items-center justify-center"><Check size={14} /></span>
-                    <p className="text-neutral-800 font-medium leading-snug">{r}</p>
-                  </div>
-                </RevealOnScroll>
-              ))}
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 md:gap-5">
+              {T.features.map((f, i) => {
+                const Icon = f.icon;
+                return (
+                  <RevealOnScroll key={f.t} delay={(i % 4) * 50}>
+                    <div className="mv-glass rounded-2xl p-5 md:p-6 text-center h-full">
+                      <span className="w-12 h-12 mx-auto bg-white rounded-xl shadow-sm flex items-center justify-center mb-4 text-neutral-800"><Icon size={22} /></span>
+                      <p className="font-bold mb-1.5">{f.t}</p>
+                      <p className="text-sm text-neutral-500 leading-snug">{f.d}</p>
+                    </div>
+                  </RevealOnScroll>
+                );
+              })}
             </div>
+            <p className="text-sm text-neutral-500 text-center mt-8">{T.featKeep}</p>
           </div>
         </section>
 
@@ -506,7 +563,7 @@ function BrokersPage() {
                     {pl.best && <span className="absolute top-6 right-6 text-xs font-semibold px-3 py-1 rounded-full bg-indigo-500 text-white">{T.planBest}</span>}
                     <p className="text-xl font-bold">{pl.name}</p>
                     <p className={`text-sm mb-6 ${pl.best ? 'text-neutral-400' : 'text-neutral-500'}`}>{pl.tag}</p>
-                    <p className="mb-8"><span className="text-5xl font-bold tracking-tight">{pl.price}</span><span className={pl.best ? 'text-neutral-400' : 'text-neutral-500'}> /month</span></p>
+                    <p className="mb-8"><span className="text-5xl font-bold tracking-tight">{pl.price}</span><span className={pl.best ? 'text-neutral-400' : 'text-neutral-500'}> /month</span><span className={`block text-sm mt-1 ${pl.best ? 'text-neutral-400' : 'text-neutral-500'}`}>{T.planSetup}</span></p>
                     <ul className="space-y-3 mb-10 flex-1">
                       {pl.features.map(f => (
                         <li key={f} className="flex items-start gap-3">

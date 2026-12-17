@@ -9,7 +9,8 @@ import { captureAdAttribution, getGHLFormSrc } from './utils/adAttribution';
 // The GHL workflow sends a link like:
 //   /brokers/report?n={{contact.first_name}}&b={{contact.company_name}}&size={{contact.size_of_team_or_brokerage}}
 //     &spend={{contact.monthly_software_spend}}&tools={{contact.tools_they_pay_for}}
-// Everything shown comes from those answers. English only, no Broker Engine prices, no AI mention.
+// Everything shown comes from those answers. English only. The savings chart uses the public plan prices
+// (Essential $450, Pro $850, + $450 one-time setup). AI agents may be mentioned (Ricky, Dec 17 2026).
 
 const MV_LOGO = '/logo.png';
 const MV_LOGO_FALLBACK = 'https://assets.cdn.filesafe.space/CFAAUO2gnPooyim4LdoM/media/6a189e3df58810f313b623a3.png';
@@ -30,7 +31,7 @@ const CAT: Record<Cat, { label: string; keep: boolean }> = {
   reviews: { label: 'Review requests', keep: false },
   connect: { label: 'Connecting tools', keep: false },
   ads: { label: 'Ads and lead capture', keep: false },
-  esign: { label: 'Contracts and e-sign', keep: true },
+  esign: { label: 'Contracts and e-sign', keep: false },
   mls: { label: 'MLS and IDX search', keep: true },
   accounting: { label: 'Accounting', keep: true },
 };
@@ -180,7 +181,51 @@ const H2: React.FC<{ children: React.ReactNode }> = ({ children }) => (
   <h2 className="text-2xl md:text-3xl font-bold tracking-tight mb-5">{children}</h2>
 );
 
-const COVERS = ['CRM and pipelines', 'Texting and email campaigns', 'Phone calls and missed-call text back', 'Calendars and booking links', 'Forms and landing pages', 'Review requests (Google and Facebook)', 'Social media scheduling', 'Automated follow-up', 'Agent onboarding and branded agent pages'];
+const COVERS = ['Contracts and e-sign', 'CRM and pipelines', 'Texting and email campaigns', 'Phone calls and missed-call text back', 'Calendars and booking links', 'Forms and landing pages', 'Review requests (Google and Facebook)', 'Social media scheduling', 'Automated follow-up', 'Agent onboarding and branded agent pages'];
+
+// Savings model. Midpoint of the spend range the lead picked, compared with the plan we would
+// most likely recommend (Essential for 1-5 agents, Pro otherwise) plus the one-time setup.
+const SETUP = 450;
+function savingsModel(spend: [number, number] | null, size: string) {
+  if (!spend) return null;
+  const current = spend[1] ? (spend[0] + spend[1]) / 2 : spend[0];
+  const small = /^1\s*-\s*5$/.test(size.trim());
+  const plan = small ? { name: 'Essential', price: 450 } : { name: 'Pro', price: 850 };
+  if (current <= plan.price) return null;
+  const at = (m: number) => current * m - (SETUP + plan.price * m);
+  return { current, plan, y1: at(12), y3: at(36) };
+}
+
+const SavingsChart: React.FC<{ current: number; plan: number }> = ({ current, plan }) => {
+  const W = 640, H = 260, L = 64, R = 44, T0 = 20, B = 36, months = 36;
+  const max = Math.max(current * months, SETUP + plan * months);
+  const x = (m: number) => L + (m / months) * (W - L - R);
+  const y = (v: number) => T0 + (1 - v / max) * (H - T0 - B);
+  const pts = (f: (m: number) => number) => Array.from({ length: months + 1 }, (_, m) => `${x(m).toFixed(1)},${y(f(m)).toFixed(1)}`);
+  const cur = (m: number) => current * m;
+  const be = (m: number) => SETUP + plan * m;
+  const area = `M${pts(cur).join(' L')} L${pts(be).reverse().join(' L')} Z`;
+  const ticks = [0, 12, 24, 36];
+  const k = (v: number) => v >= 1000 ? `$${Math.round(v / 1000)}k` : `$${Math.round(v)}`;
+  return (
+    <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-auto" role="img" aria-label="Cumulative software cost over 36 months: current tools compared with one system">
+      {[0, 0.5, 1].map(f => (
+        <g key={f}>
+          <line x1={L} x2={W - R} y1={y(max * f)} y2={y(max * f)} stroke="#e5e5e5" />
+          <text x={L - 10} y={y(max * f) + 4} textAnchor="end" fontSize="12" fill="#737373">{k(max * f)}</text>
+        </g>
+      ))}
+      {ticks.map(m => <text key={m} x={x(m)} y={H - 12} textAnchor="middle" fontSize="12" fill="#737373">{m === 0 ? 'Today' : `Month ${m}`}</text>)}
+      <path d={area} fill="#6366f1" opacity="0.10" />
+      <path d={`M${pts(cur).join(' L')}`} fill="none" stroke="#0a0a0a" strokeWidth="2.5" />
+      <path d={`M${pts(be).join(' L')}`} fill="none" stroke="#6366f1" strokeWidth="2.5" />
+      <text x={x(months) - 4} y={y(cur(months)) - 8} textAnchor="end" fontSize="12" fontWeight="600" fill="#0a0a0a">Your current tools</text>
+      <text x={x(months) - 4} y={y(be(months)) + 18} textAnchor="end" fontSize="12" fontWeight="600" fill="#6366f1">One system</text>
+    </svg>
+  );
+};
+
+const AI_ITEMS = ['Customer support that answers questions any time', 'Lead generation from your website, ads and social', 'Qualifying new leads with your own questions', 'Booking appointments straight into your agents\' calendars'];
 
 function ReportPage() {
   const [booking, setBooking] = useState(false);
@@ -197,6 +242,7 @@ function ReportPage() {
   const name = d.brokerage || 'Your brokerage';
   const today = new Date().toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
 
+  const model = savingsModel(spend, d.size);
   const yearly = spend ? (spend[1] ? `${money(spend[0] * 12)}–${money(spend[1] * 12)}` : `${money(spend[0] * 12)}+`) : null;
   const monthly = spend ? (spend[1] ? (spend[0] ? `${money(spend[0])}–${money(spend[1])}` : `under ${money(spend[1])}`) : `${money(spend[0])}+`) : null;
 
@@ -301,11 +347,33 @@ function ReportPage() {
                 <H2>What you should keep</H2>
                 <p className="text-neutral-500 mb-4">So nothing breaks:</p>
                 <ul className="space-y-2">
-                  {(keep.length ? keep.map(k => `${CAT[k.cat].label}: ${k.name}`) : ['Florida contracts and e-sign tools', 'MLS and IDX search', 'Accounting and payroll']).map(k => (
+                  {(keep.length ? keep.map(k => `${CAT[k.cat].label}: ${k.name}`) : ['MLS and IDX search', 'Accounting and payroll']).map(k => (
                     <li key={k} className="flex gap-2.5 items-center text-neutral-700"><span className="w-5 h-5 rounded-full bg-neutral-100 text-neutral-500 flex items-center justify-center shrink-0"><Minus size={11} /></span>{k}</li>
                   ))}
                 </ul>
               </div>
+            </section>
+
+            {/* Savings over time */}
+            {model && (
+              <section className="mb-12">
+                <H2>What you could save over time</H2>
+                <p className="text-neutral-500 mb-6">If the tools marked Covered move into one system on the {model.plan.name} plan (${model.plan.price} a month plus a one-time {money(SETUP)} setup), the difference adds up every month.</p>
+                <div className="grid grid-cols-2 gap-3 mb-6">
+                  <div className="rounded-2xl bg-indigo-50 p-5"><p className="text-xs font-semibold text-indigo-500 mb-1">Year 1</p><p className="text-2xl font-bold text-indigo-700">{money(Math.round(model.y1))}</p></div>
+                  <div className="rounded-2xl bg-indigo-50 p-5"><p className="text-xs font-semibold text-indigo-500 mb-1">Over 3 years</p><p className="text-2xl font-bold text-indigo-700">{money(Math.round(model.y3))}</p></div>
+                </div>
+                <SavingsChart current={model.current} plan={model.plan.price} />
+                <p className="text-xs text-neutral-400 mt-3">Estimate. Uses the middle of the spend range you picked ({money(model.current)} a month). Tools you keep, like MLS dues, lower it. We confirm real numbers on the call.</p>
+              </section>
+            )}
+
+            {/* AI agents */}
+            <section className="mb-12 rounded-[1.5rem] border border-indigo-100 bg-gradient-to-br from-indigo-50 to-violet-50 p-6 md:p-8">
+              <H2>AI agents that work while your team sleeps</H2>
+              <ul className="grid sm:grid-cols-2 gap-3">
+                {AI_ITEMS.map(a => <li key={a} className="flex gap-2.5 text-neutral-700"><span className="w-5 h-5 rounded-full bg-indigo-600 text-white flex items-center justify-center shrink-0 mt-0.5"><Check size={11} /></span>{a}</li>)}
+              </ul>
             </section>
 
             {/* Hidden cost */}
