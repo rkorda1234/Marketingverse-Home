@@ -56,7 +56,11 @@
       "destination": "/miami-display-proposal.html"
     },
     {
-      "source": "/((?!thank-you|avanti-way|saaga-phase-2|saaga|realtors|medical|brokers|prime-group-proposal|prime-group|miami-display-proposal).*)",
+      "source": "/2027-plan",
+      "destination": "/2027-plan.html"
+    },
+    {
+      "source": "/((?!2027-plan|thank-you|avanti-way|saaga-phase-2|saaga|realtors|medical|brokers|prime-group-proposal|prime-group|miami-display-proposal).*)",
       "destination": "/index.html"
     }
   ],
