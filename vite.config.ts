@@ -24,6 +24,7 @@ export default defineConfig({
         'prime-group-proposal': 'prime-group-proposal.html',
         'prime-group-prepform': 'prime-group-prepform.html',
         'prime-group-story': 'prime-group-story.html',
+        '2027-plan': '2027-plan.html',
         'miami-display-proposal': 'miami-display-proposal.html',
       },
     },
